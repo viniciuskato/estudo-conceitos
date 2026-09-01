@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurologia Clínica — Tumores do Sistema Nervoso Central</title>
+<!--
+Notas de adaptação (markdown LANCCILO → HTML compêndio, 2026-09-01):
+- Fonte principal: Material_Didatico_LANCCILO_Tumores_SNC_ATUALIZADO.md (827 linhas), complementado por
+  Revisao_Rapida_LANCCILO_Tumores_SNC.md, Referencias_Material_LANCCILO_Tumores_SNC.md e
+  O_Que_Mudou_em_Neuro_Oncologia.md, todos em Dados/Educação/PUC/Ligas/LANCCILO/. As 70 questões do banco
+  (Banco_de_Questoes_LANCCILO_Tumores_SNC_ATUALIZADO.md) já existem no banco canônico de Questões
+  (projeto irmão) e NÃO foram duplicadas aqui — só as 15 da seção "Autoavaliação" da fonte, com gabarito.
+- Mapeamento dos marcadores pedagógicos do markdown → classes visuais do template:
+    🟩 ESSENCIAL          → .kbox (klabel "ESSENCIAL") — reaproveitado sem alteração visual, conforme já
+                             previsto no template para "conceito-chave".
+    🔵 RACIOCÍNIO CLÍNICO → .box-raciocinio (nova, borda esquerda --ac, mesma família visual do .kbox
+                             mas com acento âmbar em vez de vermelho, coerente com a cor de "leitura/
+                             navegação" já usada em .pergunta e .cross-link).
+    🟨 ATUALIZAÇÃO        → .box-atualizacao (nova, baseada em .hist mas com acento verde #5a9c6e/#3f7a52,
+                             única cor fora da paleta original do template — autorizada explicitamente
+                             pelo usuário para este marcador, "pequeno acento diferenciado").
+    🟥 CUIDADO            → .box-cuidado (nova, mesmo esquema visual de .kbox — --ac2/--ac2bg — como
+                             pedido; diferenciado de ESSENCIAL só pelo rótulo e pelo ícone ⚠ no label).
+    🟪 NÃO CONFUNDIR      → .box-naoconfundir (nova, mesma família visual do .controversia já existente
+                             no template — borda 1px --ac2 ao redor do bloco inteiro, não só à esquerda).
+    ⬜ PARA APROFUNDAR    → .box-aprofundar (nova, mesma família visual do .qa-block já existente —
+                             borda esquerda muted, discreta).
+- Tabelas: todas as tabelas do markdown-fonte (epidemiologia, tríade, localização por lobo, classificação
+  OMS, marcadores moleculares, critérios diagnósticos, Escala de Simpson, craniofaringiomas, tabela-mestra,
+  gabarito) viram <table class="data-table"> dentro de <div class="table-wrap">, com legenda numerada.
+- Casos clínicos guiados (Seção 10 do markdown) tornam-se cartões dentro da seção "Casos clínicos
+  guiados", cada um preservando pergunta de raciocínio, pistas, hipótese, diferenciais, conduta e a
+  ressalva de que os Casos 1, 2 e 4 (quiz da própria palestra) não tinham gabarito oficial na fonte —
+  ressalva mantida verbatim em .box-cuidado.
+- Pendências sinalizadas na fonte (Seção 11 do markdown) foram preservadas integralmente na seção
+  "Armadilhas e conceitos que mudaram" — nenhuma foi "resolvida" por inferência deste HTML.
+- Imagens: ver lista completa (publicadas e excluídas, com motivo) no relatório de fechamento desta
+  sessão. Resumo: 10 imagens HEIC convertidas para JPEG (~1400px, qualidade 85, cortadas para a área da
+  tela de projeção — as fotos originais mostram a sala inteira, com a tela ocupando ~25-50% do quadro).
+  IMG_7450 (fora de escopo), IMG_7466 (rótulo de caso com iniciais+idade+sexo de paciente) e IMG_7477
+  (números ilegíveis/não confirmados) foram excluídas por regra obrigatória definida antes desta sessão.
+  Todos os .MP4 (Live Photos) foram ignorados — não decodificados. IMG_7470 (peça de meninges) foi
+  publicada com legenda neutra, sem afirmar o significado dos números 1-5 (não confirmado na fonte).
+- Link de prática de questões: URL do site de Questões ainda não existe publicamente (projeto irmão sem
+  GitHub Pages configurado) — ver constante QUESTOES_BASE_URL no <script> final, com TODO explícito.
+-->
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="../../../../manifest.json">
+<meta name="theme-color" content="#111010">
+<style>
+:root{
+  --bg:#111010;--bg2:#1a1919;--bg3:#222121;--border:#333131;
+  --text:#e2ddd6;--muted:#9e9890;
+  --ac:#d4924a;--ac2:#c0604a;--ac2bg:#2a1810;
+  --upd:#5a9c6e;
+  --font-body:'Source Serif 4',Georgia,serif;
+  --font-ui:'Inter',system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f4f0e8;--bg2:#ffffff;--bg3:#eee7d9;--border:#ddd3bf;
+  --text:#2a2620;--muted:#6b6459;
+  --ac:#6b4023;--ac2:#8a3620;--ac2bg:#fbe2d8;
+  --upd:#3f7a52;
+}
+body{transition:background .25s,color .25s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.78}
+#body-wrap{display:flex;min-height:100vh}
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--ac);z-index:100;width:0}
+
+#s-home{padding:8px 8px 0;flex-shrink:0}
+#home-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:12px;color:var(--muted);text-decoration:none;padding:4px 8px;border:1px solid var(--border);border-radius:4px;white-space:nowrap;overflow:hidden}
+#home-btn:hover{color:var(--text);border-color:var(--muted)}
+#sidebar.collapsed #home-btn .home-label{display:none}
+#sidebar.collapsed #home-btn{padding:4px;justify-content:center}
+
+#sidebar{width:280px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;background:var(--bg2);border-right:1px solid var(--border);transition:width .25s}
+#sidebar.collapsed{width:44px}
+.s-inner{flex:1;overflow-y:auto;width:280px;padding:8px 0 20px}
+.s-logo{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:14px 16px 8px}
+.s-group{padding:10px 8px 2px}
+.s-gt{font-family:var(--font-ui);font-size:10px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.08em;padding:6px 8px 4px}
+a.sl{display:block;font-family:var(--font-ui);font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:5px;line-height:1.35}
+a.sl:hover{background:var(--bg3);color:var(--text)}
+a.sl.active{background:var(--ac2bg);color:var(--ac);font-weight:600}
+a.sl.sub{font-size:11.5px;padding-left:20px;opacity:.85}
+#sidebar.collapsed .s-logo,#sidebar.collapsed .s-group,#sidebar.collapsed a.sl{opacity:0;pointer-events:none}
+#s-toggle{padding:6px 8px;flex-shrink:0}
+#toggle-btn{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--muted);border-radius:5px;padding:6px;cursor:pointer;font-size:12px}
+#toggle-btn:hover{color:var(--text)}
+
+#content{flex:1;padding:52px 72px 120px;transition:padding .25s}
+#body-wrap.sidebar-collapsed #content{padding:52px 100px 120px}
+.prose{max-width:1000px;margin:0 auto;transition:max-width .25s}
+#body-wrap.sidebar-collapsed .prose{max-width:1180px}
+
+.theme-toggle{position:fixed;top:16px;right:16px;z-index:210;background:var(--bg2);border:1px solid var(--border);border-radius:50%;width:44px;height:44px;font-size:1.25em;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease,background .25s}
+.theme-toggle:hover{transform:scale(1.08) rotate(-8deg)}
+
+.doc-header h1{font-size:2.05em;line-height:1.2;margin:0 0 10px}
+.doc-meta{font-family:var(--font-ui);color:var(--muted);font-size:13px;margin:0 0 14px}
+.doc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chip{font-family:var(--font-ui);font-size:11px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:3px 10px}
+
+.pergunta{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--ac);border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:24px}
+.pergunta .plabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+
+.dep-panel{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:40px}
+.dep-panel .dep-label{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.dep-row{display:flex;gap:10px;flex-wrap:wrap}
+.dep-group{flex:1;min-width:160px}
+.dep-group .dgt{font-family:var(--font-ui);font-size:10px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.dep-item{font-family:var(--font-ui);font-size:12px;color:var(--muted);text-decoration:none;display:block;padding:3px 0;border-bottom:1px dashed var(--border)}
+.dep-note{font-family:var(--font-ui);font-size:12px;color:var(--muted);font-style:italic}
+
+section{margin-bottom:46px}
+section h2{font-size:1.5em;margin:0 0 16px;padding-top:8px}
+section.in-view>h2{color:var(--ac);transition:color .3s}
+h3{font-size:1.15em;margin:26px 0 10px;color:var(--text)}
+h4{font-size:1em;margin:18px 0 8px;color:var(--ac)}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin-bottom:6px}
+strong{color:var(--text)}
+
+.hist{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:12px 16px;margin:0 0 20px;font-size:14px;font-family:var(--font-ui);color:var(--muted)}
+.hist .hl{font-size:9px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:5px}
+
+.kbox{background:var(--ac2bg);border-left:2px solid var(--ac2);border-radius:0 5px 5px 0;padding:12px 16px;margin:14px 0}
+.kbox .klabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+
+.box-raciocinio{background:var(--bg2);border-left:2px solid var(--ac);border-radius:0 5px 5px 0;padding:12px 16px;margin:14px 0}
+.box-raciocinio .blabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+
+.box-atualizacao{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--upd);border-radius:0 5px 5px 0;padding:12px 16px;margin:14px 0;font-size:14.5px}
+.box-atualizacao .blabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--upd);text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:6px}
+
+.box-cuidado{background:var(--ac2bg);border-left:2px solid var(--ac2);border-radius:0 5px 5px 0;padding:12px 16px;margin:14px 0}
+.box-cuidado .blabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+
+.box-naoconfundir{background:var(--bg2);border:1px solid var(--ac2);border-radius:6px;padding:14px 18px;margin:14px 0}
+.box-naoconfundir .blabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+
+.box-aprofundar{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+.box-aprofundar .blabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.box-aprofundar p{margin:0;color:var(--muted);font-size:15px}
+
+.subarea-grid,.ck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.subarea-card,.ck-card{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:10px 13px}
+.subarea-card .sat,.ck-card .ckt{font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--ac2);margin-bottom:4px}
+.subarea-card p,.ck-card p{margin:0;font-size:13.5px;color:var(--muted)}
+
+a.cross-link{color:var(--ac);font-size:.85em;font-style:italic;border-bottom:1px dashed var(--ac);text-decoration:none;opacity:.9}
+
+.table-wrap{overflow-x:auto;margin:18px 0}
+.data-table{width:100%;border-collapse:collapse;margin:0;font-size:13.5px;font-family:var(--font-ui)}
+.data-table th{background:var(--bg3);color:var(--ac);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)}
+.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.5}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg3)}
+.data-table td.td-label{color:var(--ac);font-weight:600;white-space:nowrap}
+.table-caption{font-family:var(--font-ui);font-size:12px;color:var(--muted);margin:6px 0 0}
+
+.controversia{background:var(--bg2);border:1px solid var(--ac2);border-radius:6px;padding:14px 18px;margin:14px 0}
+.controversia .clabel{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--ac2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+
+.qa-block{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:14px 18px;margin:10px 0}
+.qa-block .qa-label{font-family:var(--font-ui);font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.qa-block p{margin:0;color:var(--muted);font-size:15px}
+
+.evid{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:600;color:var(--ac2);background:var(--ac2bg);border-radius:10px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+
+a.ref-link{color:var(--ac);text-decoration:none;cursor:pointer}
+sup a.ref-link{font-size:0.85em}
+#back-btn{display:none;position:fixed;bottom:24px;right:24px;z-index:200;background:var(--bg2);border:1px solid var(--ac);color:var(--ac);font-family:var(--font-ui);font-size:12px;font-weight:600;padding:9px 16px;border-radius:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#back-btn:hover{background:var(--bg3)}
+.ref-entry:target,.ref-item:target{background:var(--ac2bg);transition:background .6s}
+
+.ref-layer{margin-bottom:26px}
+.ref-layer h3{color:var(--ac);margin-top:0}
+.ref-item{margin-bottom:14px;padding-left:16px;border-left:2px solid var(--border)}
+.ref-item .rtype{font-family:var(--font-ui);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ref-item .rtitle{font-weight:600}
+.ref-item .rnote{color:var(--muted);font-size:14.5px}
+
+.plate-block{float:right;clear:right;width:46%;margin:4px 0 20px 28px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.plate-block img{width:100%;display:block;background:#e8e2d8;cursor:zoom-in}
+.plate-caption{padding:8px 14px;font-family:var(--font-ui);font-size:12.5px;color:var(--muted);border-top:1px solid var(--border)}
+.plate-caption b{color:var(--ac);font-weight:600}
+.plate-block.wide{float:none;width:100%;margin:14px 0}
+
+#lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.93);align-items:center;justify-content:center;padding:40px 56px;flex-direction:column;gap:10px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:82vw;max-height:80vh;object-fit:contain;border-radius:6px;box-shadow:0 4px 32px rgba(0,0,0,.8)}
+#lightbox-caption{background:rgba(30,28,28,.85);color:var(--muted);font-family:var(--font-ui);font-size:12.5px;padding:6px 18px;border-radius:8px;max-width:78vw;text-align:center;pointer-events:none;flex-shrink:0}
+#lightbox-close{position:fixed;top:16px;right:20px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;font-family:var(--font-ui);line-height:1}
+#lightbox-close:hover{color:var(--text)}
+
+.caso-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:16px 0}
+.caso-card h4{margin-top:0}
+.caso-card .cl{font-family:var(--font-ui);font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px}
+
+.praticar-card{background:linear-gradient(135deg,var(--ac2bg),var(--bg2));border:1px solid var(--ac2);border-radius:10px;padding:24px 28px;margin:16px 0;text-align:center}
+.praticar-card p{color:var(--muted);font-size:14.5px}
+.praticar-btn{display:inline-block;font-family:var(--font-ui);font-weight:600;font-size:14px;color:#fff;background:var(--ac2);border-radius:8px;padding:12px 26px;text-decoration:none;margin:12px 0 6px;box-shadow:0 3px 12px rgba(192,96,74,.35)}
+.praticar-btn:hover{opacity:.9}
+.praticar-note{font-family:var(--font-ui);font-size:11.5px;color:var(--muted);font-style:italic}
+
+.mensagens-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:14px 0;padding:0;list-style:none;font-size:14.5px}
+.mensagens-grid li{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:8px 12px;margin:0}
+.mensagens-grid li b{color:var(--ac);font-family:var(--font-ui);font-size:11px;margin-right:6px}
+
+.gabarito-toggle{font-family:var(--font-ui);font-size:12.5px;color:var(--ac);background:var(--bg2);border:1px solid var(--ac);border-radius:5px;padding:6px 12px;cursor:pointer;margin:6px 0 14px}
+.gabarito-toggle:hover{background:var(--ac2bg)}
+.gabarito{display:none;margin-top:10px}
+.gabarito.open{display:block}
+
+@media(max-width:900px){
+  .theme-toggle{top:10px;right:10px;width:38px;height:38px;font-size:1.1em}
+  #sidebar{display:none;position:fixed;z-index:150;width:80vw;height:100vh}
+  #sidebar.open{display:flex}
+  #content{padding:24px 20px 80px}
+  .subarea-grid,.ck-grid{grid-template-columns:repeat(2,1fr)}
+  .mensagens-grid{grid-template-columns:1fr}
+  .plate-block{float:none;width:100%;margin:14px 0}
+  #mob-bar{display:flex}
+}
+#mob-bar{display:none;position:fixed;top:0;left:0;right:0;z-index:140;background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;align-items:center;font-family:var(--font-ui)}
+#mob-bar button{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer}
+
+@media print{
+  #sidebar,#s-toggle,#s-home,.theme-toggle,#progress-bar,#mob-bar,.praticar-card{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">🌙</button>
+<div id="mob-bar"><button id="mob-open" aria-label="Abrir menu">☰</button></div>
+
+<div id="body-wrap">
+<div id="sidebar">
+  <div id="s-home"><a id="home-btn" href="../../../../index.html" title="Voltar ao índice">⌂ <span class="home-label">Índice</span></a></div>
+  <div class="s-inner">
+    <div class="s-logo">Neurologia Clínica</div>
+
+    <div class="s-group">
+      <div class="s-gt">Abertura</div>
+      <a class="sl" href="#s-uso">Como usar este material</a>
+      <a class="sl" href="#s-mapa">Mapa da palestra</a>
+    </div>
+
+    <div class="s-group">
+      <div class="s-gt">Fundamentos clínicos</div>
+      <a class="sl" href="#s-epidemiologia">Epidemiologia</a>
+      <a class="sl" href="#s-apresentacao">Apresentação clínica</a>
+      <a class="sl" href="#s-localizacao">Localização anatômica</a>
+      <a class="sl" href="#s-imagem">Raciocínio por imagem</a>
+      <a class="sl" href="#s-classificacao">Classificação OMS</a>
+    </div>
+
+    <div class="s-group">
+      <div class="s-gt">Tumores abordados</div>
+      <a class="sl sub" href="#s-astrocitoma-pilocitico">Astrocitoma pilocítico</a>
+      <a class="sl sub" href="#s-astrocitoma-idh">Astrocitoma IDH-mutante</a>
+      <a class="sl sub" href="#s-oligodendroglioma">Oligodendroglioma</a>
+      <a class="sl sub" href="#s-glioblastoma">Glioblastoma</a>
+      <a class="sl sub" href="#s-meningioma">Meningioma</a>
+      <a class="sl sub" href="#s-schwannoma">Schwannoma vestibular</a>
+      <a class="sl sub" href="#s-pitnet">PitNETs</a>
+      <a class="sl sub" href="#s-craniofaringioma">Craniofaringiomas</a>
+      <a class="sl sub" href="#s-meduloblastoma">Meduloblastoma</a>
+    </div>
+
+    <div class="s-group">
+      <div class="s-gt">Conduta e aplicação</div>
+      <a class="sl" href="#s-tratamento">Princípios de tratamento</a>
+      <a class="sl" href="#s-casos">Casos clínicos guiados</a>
+      <a class="sl" href="#s-armadilhas">Armadilhas e conceitos que mudaram</a>
+    </div>
+
+    <div class="s-group">
+      <div class="s-gt">Revisão e fechamento</div>
+      <a class="sl" href="#s-revisao">Revisão rápida</a>
+      <a class="sl" href="#s-mudou">O que mudou em neuro-oncologia</a>
+      <a class="sl" href="#s-autoavaliacao">Autoavaliação (15 questões)</a>
+      <a class="sl" href="#s-praticar">Praticar questões (70)</a>
+      <a class="sl" href="#s-referencias">Referências</a>
+    </div>
+  </div>
+  <div id="s-toggle">
+    <button id="toggle-btn" onclick="toggleSidebar()">◀</button>
+  </div>
+</div>
+
+<div id="content">
+<div class="prose">
+
+<div class="doc-header">
+  <h1>Tumores do Sistema Nervoso Central</h1>
+  <p class="doc-meta">Medicina · Neurologia · Neuro-oncologia · LANCCILO/PUC · Palestra: Prof. Dr. Carlos Zicarelli</p>
+  <div class="doc-chips">
+    <span class="chip">⏱ <b>~60 min</b> de leitura</span>
+    <span class="chip">📋 Pré-requisitos: <b>neuroanatomia básica, semiologia neurológica geral</b></span>
+    <span class="chip">🔗 Depende de: <b>ver mapa de dependências</b></span>
+    <span class="chip">📍 Área: <b>Neurologia e Neurocirurgia</b></span>
+    <span class="chip">🗓 Última revisão: <b>2026-09-01</b></span>
+  </div>
+</div>
+
+<div class="pergunta">
+  <div class="plabel">Pergunta motivadora</div>
+  <p>Um homem de 70 anos faz uma ressonância por outro motivo qualquer e o exame revela, como achado incidental, uma lesão extra-axial de 1,2 cm, com base dural ampla, captação homogênea de contraste e uma discreta cauda dural — sem sintoma nenhum, sem efeito de massa relevante. O laudo cai na sua mesa: operar agora, pedir mais exames, ou não fazer nada? A resposta completa está na seção <a class="cross-link" href="#s-tratamento">Princípios de tratamento</a>, mas o raciocínio que leva até ela — o que essa combinação de achados já diz sobre o tipo de tumor, e por que "não fazer nada" pode ser exatamente a conduta correta — é o fio condutor de todo este compêndio.</p>
+</div>
+
+<div class="dep-panel">
+  <div class="dep-label">Mapa de dependências</div>
+  <div class="dep-row">
+    <div class="dep-group">
+      <div class="dgt">Este compêndio usa</div>
+      <span class="dep-note">Nenhum outro material de Neurologia publicado ainda — primeiro compêndio da especialidade neste acervo.</span>
+    </div>
+    <div class="dep-group">
+      <div class="dgt">Leia antes se necessário</div>
+      <span class="dep-note">Neuroanatomia básica (lobos cerebrais, meninges, ventrículos, fossa posterior), semiologia neurológica geral e a noção geral de graduação histológica em oncologia — desenvolvidas ao longo do próprio texto na medida do necessário, sem pré-requisito estrito de outro compêndio.</span>
+    </div>
+    <div class="dep-group">
+      <div class="dgt">Materiais que dependem deste</div>
+      <span class="dep-note">Nenhum ainda. O banco de 70 questões do tema "Tumores do Sistema Nervoso Central" já existe em projeto irmão separado (ver <a class="cross-link" href="#s-praticar">Praticar questões</a>) e referencia este compêndio como base de estudo, mas não há link público disponível até a publicação do site de Questões.</span>
+    </div>
+  </div>
+</div>
+
+<section id="s-uso">
+<h2>Como usar este material</h2>
+<p>Este compêndio adapta, para formato de leitura contínua, a palestra "Tumores do Sistema Nervoso Central: Abordagem Simplificada para Estudantes de Medicina", ministrada pelo Prof. Dr. Carlos Zicarelli (Disciplina de Neurocirurgia) na LANCCILO — Liga Acadêmica de Neurologia, Neurocirurgia e Neuropediatria de Londrina, PUCPR. O conteúdo original foi extraído de 44 slides fotografados e complementado, quando pertinente, por pesquisa bibliográfica de atualização com data-limite em 01/09/2026 — sempre identificada como tal, nunca misturada silenciosamente ao conteúdo da palestra.</p>
+<p>Ao final deste material, você deve ser capaz de: (1) reconhecer a tríade clássica de apresentação de um tumor cerebral e diferenciá-la de uma síndrome vascular aguda; (2) localizar topograficamente um tumor a partir de sinais e sintomas; (3) descrever, em termos gerais, o que a classificação integrada (histológica + molecular) da OMS significa e por que substituiu a classificação puramente histológica; (4) identificar as características clínicas, radiológicas e histológicas essenciais dos tumores efetivamente abordados na palestra; (5) descrever os princípios gerais de conduta — cirurgia, radioterapia, quimioterapia, vigilância ativa — sem memorizar protocolos de especialista.</p>
+
+<h3>Símbolos e blocos usados neste compêndio</h3>
+<p>O material original usa seis marcadores pedagógicos, mantidos aqui como blocos visuais distintos:</p>
+<div class="kbox"><div class="klabel">Essencial</div><p>Conteúdo que você deve dominar para a prova e para a prática clínica básica.</p></div>
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div><p>Conexão explícita entre um achado e uma hipótese diagnóstica.</p></div>
+<div class="box-atualizacao"><div class="blabel">Atualização</div><p>Informação posterior à formulação do slide, ou mais atual, que complementa — sem contradizer — o conteúdo da palestra. Nunca amplia o que é cobrável em prova.</p></div>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div><p>Simplificação didática, controvérsia ou ambiguidade que merece atenção.</p></div>
+<div class="box-naoconfundir"><div class="blabel">Não confundir</div><p>Pares de conceitos parecidos que costumam ser trocados.</p></div>
+<div class="box-aprofundar"><div class="blabel">Para aprofundar</div><p>Detalhe opcional, fora do que a palestra exige, para quem quiser ir além.</p></div>
+<p>O material distingue quatro camadas de conteúdo, sempre identificadas: (1) conteúdo diretamente apresentado na palestra; (2) explicação baseada em livros de referência (Greenberg's Handbook of Neurosurgery, DeJong's, Neurototal), usada para explicar melhor um conceito já presente na palestra, nunca para introduzir tema novo; (3) atualização obtida em fontes externas (WHO CNS5, NCCN, EANO, artigos indexados), sempre relativizando ou contextualizando, nunca substituindo o que é cobrável do conteúdo da palestra; (4) inferência pedagógica do autor do material original — sinalizada explicitamente quando um raciocínio é construído para fins didáticos, como nos casos clínicos guiados.</p>
+</section>
+
+<section id="s-mapa">
+<h2>Mapa da palestra</h2>
+<p>A palestra tem 44 slides fotografados (numerados de 1 a 44). O Slide 5 (fotografia de outra apresentação, sobre consciência intraoperatória em anestesia) está fora do escopo temático e foi excluído deste material e de suas imagens. A sequência lógica original é reorganizada aqui em seções temáticas, preservando a mesma cobertura de conteúdo:</p>
+<div class="table-wrap">
+<table class="data-table" aria-label="Mapa dos blocos temáticos da palestra por slide">
+<thead><tr><th>Bloco</th><th>Slides</th><th>Conteúdo</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Abertura e anatomia comparada</td><td>1–4</td><td>Título; correlação anatomia × tratografia/realidade virtual; caso introdutório de imagem</td></tr>
+<tr><td class="td-label">Epidemiologia e apresentação clínica</td><td>6–13</td><td>Incidência; tríade clássica; semiologia por lobo; hipertensão intracraniana</td></tr>
+<tr><td class="td-label">Classificação geral</td><td>14–16</td><td>Tumores intracerebrais/extracerebrais/metástases; histologia geral do SNC</td></tr>
+<tr><td class="td-label">Gliomas</td><td>17–24</td><td>Graduação OMS; astrocitoma pilocítico; gliomas do adulto (molecular); caso clínico; regime de Stupp</td></tr>
+<tr><td class="td-label">Meninges e LCE</td><td>25–28</td><td>Anatomia das meninges; dura-máter e granulações aracnóideas</td></tr>
+<tr><td class="td-label">Meningioma</td><td>29–32</td><td>Localização; clínica/radiologia; Escala de Simpson</td></tr>
+<tr><td class="td-label">Schwannoma vestibular</td><td>33–37</td><td>Histogênese; clínica/radiologia; histologia (Antoni A/B); cirurgia</td></tr>
+<tr><td class="td-label">Região selar</td><td>38–39</td><td>Caso de hemianopsia bitemporal; PitNETs e craniofaringiomas</td></tr>
+<tr><td class="td-label">Fossa posterior pediátrica</td><td>40</td><td>Meduloblastoma</td></tr>
+<tr><td class="td-label">Conduta terapêutica geral</td><td>41</td><td>Cirurgia, terapias adjuvantes, vigilância ativa</td></tr>
+<tr><td class="td-label">Casos de fixação</td><td>42–43</td><td>Quiz interativo I e II (sem gabarito na fonte original)</td></tr>
+<tr><td class="td-label">Encerramento</td><td>44</td><td>Mensagens finais</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 1 — Mapa de blocos temáticos da palestra, base da reorganização deste compêndio.</p>
+</div>
+</section>
+
+<section id="s-epidemiologia">
+<h2>Epidemiologia</h2>
+
+<figure class="plate-block">
+<img src="_imagens/epidemiologia-incidencia-por-grupo.jpg" loading="lazy" alt="Slide de epidemiologia mostrando incidência de tumores cerebrais primários e idade média por grupo histológico, com ilustração esquemática de cérebro com massa tumoral frontal" data-caption="Epidemiologia dos tumores cerebrais primários — incidência e idade média por grupo histológico." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 1</b> — Epidemiologia dos tumores cerebrais primários apresentada na palestra: incidência anual e idade média de apresentação por grupo histológico. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>A palestra apresenta, para os EUA, uma taxa de incidência média anual de <strong>24,25 por 100.000 habitantes</strong> para tumores cerebrais primários, dos quais <strong>7,06/100.000 (29%) são malignos</strong> e <strong>17,18/100.000 (71%) são não malignos</strong>. A mensagem central é que a maioria dos tumores cerebrais primários <strong>não é maligna</strong> — um ponto frequentemente contraintuitivo para quem associa "tumor cerebral" automaticamente a câncer agressivo.</p>
+</div>
+
+<p>A palestra também lista seis grupos histológicos com idade média de apresentação mais jovem, do mais jovem ao menos jovem: tumores embrionários (8 anos — o mais jovem de todos), astrocitoma pilocítico (11 anos), tumores de células germinativas (15 anos), tumores do plexo coróide (20 anos), tumores neuronais (26 anos) e tumores da região pineal (32 anos).</p>
+
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado — interpretação de números epidemiológicos</div>
+<p>Esses dados vêm de registros populacionais (tipicamente o CBTRUS — Central Brain Tumor Registry of the United States — nos EUA, citado de forma genérica pela palestra). Três limitações importantes: (1) <strong>dependência de população e período</strong> — taxas de incidência variam conforme a região, o acesso a diagnóstico por imagem e o período do registro; um número absoluto de "24,25 por 100.000" não deve ser generalizado automaticamente para outras populações (por exemplo, a realidade brasileira) sem qualificação; (2) <strong>"malignos" e "não malignos" não são sinônimos de "grave" e "sem gravidade"</strong> — um tumor "não maligno" (por exemplo, um meningioma grande em base de crânio) pode causar morbidade significativa por efeito de massa ou por localização, mesmo sem comportamento invasivo à distância; (3) <strong>tumor primário ≠ tumor metastático</strong> — este material trata primariamente de tumores primários do SNC. Metástases cerebrais de tumores sistêmicos (pulmão, mama, melanoma, entre outros) são, na prática clínica, mais numerosas que os tumores primários malignos, mas não são o foco desta palestra.</p>
+</div>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>Se um paciente jovem (menos de 15 anos) se apresenta com massa intracraniana, os seis grupos histológicos mais jovens citados acima devem entrar no raciocínio diferencial antes de diagnósticos tipicamente do adulto, como o glioblastoma.</p>
+</div>
+</section>
+
+<section id="s-apresentacao">
+<h2>Apresentação clínica</h2>
+
+<h3>A tríade clássica</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>A palestra descreve três eixos de apresentação: (1) <strong>déficit neurológico progressivo (68% dos casos)</strong> — diferente do AVC, que é agudo, o tumor causa perda gradual e insidiosa de função; a hemiparesia (fraqueza motora) é a manifestação mais comum, presente em 45% desses casos; (2) <strong>cefaleia de início recente (54% dos casos)</strong> — pode ser o primeiro sintoma, classicamente pior pela manhã; em 77% dos casos, assemelha-se a uma cefaleia tensional comum, o que a torna traiçoeira, pois pode ser subestimada; (3) <strong>crises epilépticas (26% dos casos)</strong> — convulsão de início recente em adultos (&gt;20 anos) exige investigação de tumor cerebral; geralmente têm início focal, podendo generalizar secundariamente.</p>
+</div>
+
+<div class="box-naoconfundir"><div class="blabel">Não confundir — tumor × AVC</div>
+<p>O critério temporal é o eixo central da diferenciação: <strong>tumor</strong> = instalação gradual, ao longo de dias a semanas; <strong>AVC</strong> = instalação súbita, em minutos. Esse é provavelmente o ponto de raciocínio clínico mais cobrado de toda a palestra.</p>
+</div>
+
+<p>Além da tríade, a palestra lista um quadro de nove sintomas adicionais (ilustrados por ícones): dor de cabeça intensa, náuseas e vômito, paralisia no rosto, perda de coordenação, visão embaçada, dificuldades ao deglutir, tontura, convulsão, problemas de comunicação.</p>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div>
+<p>Sintomas específicos de tumores localizados (zumbido do schwannoma vestibular, hemianopsia bitemporal dos tumores selares) não fazem parte desse quadro geral — pertencem a seções próprias, adiante.</p>
+</div>
+
+<h3>Hipertensão intracraniana (HIC)</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>O crânio é uma caixa rígida e inextensível — qualquer acréscimo de volume (efeito de massa do tumor, edema peritumoral ou hidrocefalia por obstrução do fluxo liquórico) eleva a pressão intracraniana. A palestra organiza esse conteúdo em três eixos: <strong>mecanismos</strong> (efeito de massa, edema cerebral peritumoral, hidrocefalia obstrutiva); <strong>cefaleia por HIC</strong> (causada por tração e compressão de meninges — dura-máter — e vasos sanguíneos, estruturas ricas em receptores de dor; piora com tosse, esforço físico ou inclinação do corpo para frente); <strong>sinais de alarme</strong> (cefaleia progressiva associada a vômitos "em jato", que aliviam temporariamente a dor; papiledema — ameaça de cegueira bilateral irreversível por atrofia do nervo óptico; diplopia por paralisia do <strong>VI par craniano — Abducente</strong>).</p>
+</div>
+
+<div class="box-naoconfundir"><div class="blabel">Não confundir — o tecido cerebral não dói</div>
+<p>A própria palestra frisa, em nota de rodapé: "o tecido cerebral propriamente dito não possui receptores de dor; a dor é gerada na dura-máter e nos vasos." Isso explica por que um tumor pode crescer de forma assintomática por bastante tempo até que efeito de massa, edema ou hidrocefalia comecem a tracionar estruturas sensíveis.</p>
+</div>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico — o VI par como "sinal falso-localizatório"</div>
+<p>A diplopia por paralisia do VI par em HIC não indica necessariamente uma lesão próxima ao trajeto desse nervo — é um sinal de <strong>hipertensão intracraniana generalizada</strong>, não de localização direta do tumor, porque o VI par tem um trajeto intracraniano longo e é vulnerável a deslocamento/estiramento por qualquer aumento difuso de pressão. Noção clássica de semiologia neurocirúrgica, compatível com Greenberg's Handbook of Neurosurgery (conteúdo geral, sem página específica confirmada).</p>
+</div>
+
+<h3>Diferença entre síndrome tumoral e apresentações agudas</h3>
+<p>Um tumor cerebral pode, raramente, se manifestar de forma aguda — por exemplo, com sangramento intratumoral (transformação hemorrágica) ou com crise epiléptica isolada sem outros sinais.</p>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div>
+<p>A palestra não aprofunda esses cenários de exceção; a mensagem central é que a apresentação típica é insidiosa, e isso deve ser o padrão de raciocínio inicial — sem esquecer que exceções existem na prática clínica real.</p>
+</div>
+</section>
+
+<section id="s-localizacao">
+<h2>Localização anatômica</h2>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>A palestra apresenta uma série paralela de quatro blocos, cada um com a mesma estrutura (lista de manifestações + desenho de cérebro com o lobo destacado):</p>
+</div>
+
+<div class="table-wrap">
+<table class="data-table" aria-label="Manifestação clínica típica por localização anatômica do tumor">
+<thead><tr><th>Localização</th><th>Manifestação típica</th><th>Mecanismo</th><th>Tumores abordados associados</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Frontal</td><td>Abulia, demência, alterações de personalidade, apraxia, hemiparesia, disfasia (se hemisfério dominante)</td><td>Disfunção de áreas de planejamento motor, comportamento e (quando dominante) produção da linguagem</td><td>Meningiomas de convexidade/parassagitais; gliomas frontais (astrocitoma IDH-mutante é comum em lobos frontal e temporal)</td></tr>
+<tr><td class="td-label">Temporal</td><td>Alucinações auditivas ou olfativas, déjà-vu, alterações de memória, quadrantopsia superior contralateral, crises convulsivas</td><td>Disfunção do hipocampo/estruturas mesiais (memória), córtex auditivo/olfativo primário e radiação óptica temporal (via de Meyer)</td><td>Astrocitoma IDH-mutante; caso clínico F.Z. (crise convulsiva)</td></tr>
+<tr><td class="td-label">Parietal</td><td>Comprometimento motor ou sensitivo contralateral, hemianopsia homônima, agnosias, apraxias</td><td>Disfunção do córtex sensitivo primário e áreas de integração multimodal (percepção espacial, reconhecimento)</td><td>Nenhum tumor específico da palestra centrado no lobo parietal — usado principalmente para localização semiológica</td></tr>
+<tr><td class="td-label">Occipital e fossa posterior</td><td>Déficits de campo visual contralateral, alexia (se envolvimento do corpo caloso), déficit de nervos cranianos, ataxia (troncular ou apendicular)</td><td>Disfunção do córtex visual primário (occipital) e de estruturas cerebelares/de tronco (fossa posterior)</td><td>Astrocitoma pilocítico cerebelar; meduloblastoma; schwannoma vestibular (ângulo pontocerebelar)</td></tr>
+<tr><td class="td-label">Selar/suprasselar</td><td>Hemianopsia bitemporal (compressão do quiasma óptico); disfunção hormonal (amenorreia, galactorreia, Doença de Cushing)</td><td>Compressão direta do quiasma óptico e disfunção da adeno-hipófise</td><td>PitNETs; craniofaringiomas</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 2 — Correlação localização anatômica × manifestação clínica, base da semiologia topográfica da palestra.</p>
+</div>
+
+<div class="box-naoconfundir"><div class="blabel">Não confundir — lobo temporal × lobo occipital em déficit de campo visual</div>
+<p>Uma lesão temporal profunda pode causar <strong>quadrantopsia superior</strong> contralateral (por acometimento parcial da radiação óptica), enquanto uma lesão occipital tende a causar <strong>hemianopsia homônima completa</strong> ou déficit de campo mais amplo. Uma lesão selar, por sua vez, causa classicamente <strong>hemianopsia bitemporal</strong> (compressão central do quiasma, afetando as fibras nasais cruzadas de ambos os olhos) — um padrão diferente dos dois anteriores, porque a lesão está no próprio quiasma, não no trato óptico ou na radiação óptica pós-quiasmática.</p>
+</div>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>Diante de um paciente com déficit de campo visual, pergunte: (1) é bitemporal (pensar em lesão selar/quiasmática) ou homônimo (pensar em lesão retroquiasmática — trato óptico, radiação óptica ou córtex occipital)? (2) há quadrantopsia isolada (pensar em envolvimento parcial da radiação óptica, sugerindo localização temporal ou parietal, conforme o quadrante afetado)?</p>
+</div>
+<p style="font-size:13px;color:var(--muted);font-family:var(--font-ui)">Nota de transcrição: as grafias "deja-vu" e "Quandrantopsia" e "Occiptal" aparecem assim nos slides originais — corrigidas aqui para a forma padrão, sem alteração de conteúdo.</p>
+</section>
+
+<section id="s-imagem">
+<h2>Raciocínio por imagem</h2>
+
+<h3>Intra-axial × extra-axial: a primeira pergunta diante de uma lesão intracraniana</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>Antes de qualquer hipótese diagnóstica específica, a primeira pergunta diante de uma lesão intracraniana à imagem é: <strong>ela está dentro do parênquima cerebral (intra-axial) ou fora dele, comprimindo-o de fora para dentro (extra-axial)?</strong></p>
+</div>
+<ul>
+<li><strong>Lesões intra-axiais</strong> (dentro do parênquima): gliomas em geral (astrocitoma pilocítico, astrocitoma IDH-mutante, oligodendroglioma, glioblastoma), meduloblastoma. Tendem a apresentar limites mais indefinidos com o tecido adjacente — especialmente as de alto grau, como o GBM, que são infiltrativas — e, quando malignas, costumam gerar mais edema perilesional proporcional ao tamanho.</li>
+<li><strong>Lesões extra-axiais</strong> (fora do parênquima, comprimindo-o): meningioma, schwannoma vestibular. Tendem a apresentar limites bem definidos, um plano de clivagem com o cérebro adjacente, e sinais radiológicos característicos de origem extra-axial — como a "cauda dural" do meningioma.</li>
+</ul>
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>Essa distinção não é apenas acadêmica: ela orienta imediatamente a lista de diagnósticos diferenciais e, com frequência, a própria estratégia cirúrgica — uma lesão extra-axial bem delimitada tende a ser mais facilmente dissecável do tecido cerebral normal do que uma lesão intra-axial infiltrativa.</p>
+</div>
+
+<h3>Características gerais em TC e RM</h3>
+<p>A RM é repetidamente citada como o exame de escolha na palestra ("RM é Padrão-Ouro: sempre solicitar RM de alta resolução com contraste para avaliação de massa tumoral" — mensagem final da palestra). Ao longo da palestra, os seguintes elementos radiológicos recorrem: <strong>padrão de realce ao contraste</strong> — homogêneo e intenso (meningioma, típico de tumor bem vascularizado e extra-axial); em anel espesso, envolvendo necrose central (glioblastoma); nodular, dentro de um componente cístico (astrocitoma pilocítico — "cisto com nódulo mural de captação exuberante"); <strong>edema perilesional</strong> — descrito como "importante" no glioblastoma, associado à sua natureza infiltrativa e à ruptura da barreira hematoencefálica peritumoral; <strong>hidrocefalia</strong> — mencionada especificamente no meduloblastoma, por obstrução do 4º ventrículo; <strong>sinais específicos de extra-axialidade</strong> — "cauda dural" (espessamento e realce da dura-máter adjacente à base de implantação do meningioma) e base de implantação larga na dura-máter.</p>
+
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado — limitações da interpretação sem sequências completas</div>
+<p>As imagens fotografadas na palestra, em vários casos, não trazem informação explícita sobre a sequência de RM utilizada (T1 pós-contraste, T2, FLAIR, DWI) nem sobre o protocolo completo do exame. Este material não presume qual sequência está sendo mostrada além do que está escrito no próprio slide.</p>
+</div>
+</section>
+
+<section id="s-classificacao">
+<h2>Classificação dos tumores do SNC</h2>
+
+<h3>Da classificação histológica à classificação integrada</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>Durante décadas, os tumores do SNC foram classificados apenas pela aparência ao microscópio óptico (histologia): forma das células, padrão de crescimento, presença de necrose, atividade mitótica. A tabela apresentada na palestra reflete esse modelo histológico clássico, organizando os gliomas em quatro graus (I a IV, na notação romana original) com exemplos específicos:</p>
+</div>
+
+<div class="table-wrap">
+<table class="data-table" aria-label="Classificação histológica clássica dos gliomas por grau OMS, notação romana da palestra">
+<thead><tr><th>Classificação</th><th>Grau (notação da palestra)</th><th>Características</th><th>Exemplos citados</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Baixo grau</td><td>Grau I</td><td>Menos maligno; possivelmente curável por cirurgia; não infiltrativo; crescimento lento</td><td>Astrocitoma pilocítico; craniofaringioma; gangliocitoma; ganglioglioma</td></tr>
+<tr><td class="td-label">Baixo grau</td><td>Grau II</td><td>Crescimento relativamente lento; levemente infiltrativo; pode recorrer em grau superior</td><td>Astrocitoma "difuso"; pineocitoma; oligodendroglioma puro</td></tr>
+<tr><td class="td-label">Alto grau</td><td>Grau III</td><td>Maligno; infiltrativo; tende a recorrer em grau superior</td><td>Astrocitoma anaplásico; ependimoma anaplásico; oligodendroglioma anaplásico</td></tr>
+<tr><td class="td-label">Alto grau</td><td>Grau IV</td><td>Mais maligno; crescimento mais rápido; amplamente infiltrativo; recidiva rápida; propensão a necrose</td><td>Glioblastoma multiforme (GBM); pineoblastoma; meduloblastoma; ependimoblastoma</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 3 — Classificação histológica clássica dos gliomas, apresentada na palestra (Slide 17).</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>A partir da 4ª edição revisada (2016) e, de forma consolidada, na 5ª edição (WHO CNS5, 2021) — edição vigente até a data desta pesquisa (01/09/2026, sem indício de uma "CNS6" publicada) —, a classificação da OMS passou a exigir a <strong>integração de marcadores moleculares</strong> ao diagnóstico histológico, e trocou a notação em algarismos romanos por <strong>algarismos arábicos (Grau 1 a 4)</strong>. Dois tumores com aparência histológica semelhante podem hoje receber diagnósticos e prognósticos diferentes conforme seu perfil molecular — exatamente a lógica que a palestra já ilustra ao descrever os critérios essencial/desejável de diagnóstico molecular de glioblastoma e oligodendroglioma. Fonte: Brat DJ et al., "The 2021 WHO Classification of Tumors of the Central Nervous System: a summary", <em>Neuro-Oncology</em>, 2021 (PMC8328013).</p>
+</div>
+
+<h3>Grau ≠ estágio</h3>
+<div class="box-naoconfundir"><div class="blabel">Não confundir — grau × estágio</div>
+<p>Em oncologia de tumores sólidos sistêmicos (mama, pulmão, cólon), "estágio" (<em>stage</em>) descreve a extensão anatômica de disseminação de um câncer (tamanho, linfonodos, metástases — o sistema TNM). Em neuro-oncologia, os tumores primários do SNC raramente são estadiados dessa forma, porque metástase à distância (fora do neuroeixo) é rara na maioria dos tumores primários do SNC. O que a palestra chama de "grau" é uma medida de <strong>agressividade biológica intrínseca</strong> do próprio tumor — não de disseminação. A exceção parcial é o meduloblastoma, que tem alta propensão de disseminação pelo líquor ao longo do neuroeixo — nesse caso, a extensão da disseminação liquórica é, sim, avaliada e influencia a conduta (radioterapia crânio-espinal), embora isso não seja formalmente chamado de "estágio" na terminologia usada pela palestra.</p>
+</div>
+
+<h3>Marcadores moleculares relevantes para os tumores abordados</h3>
+<p>A palestra cita, especificamente para os gliomas do adulto, os seguintes marcadores — únicos com relevância direta para o conteúdo efetivamente coberto:</p>
+<ul>
+<li><strong>IDH1/IDH2 (mutação):</strong> distingue astrocitomas e oligodendrogliomas "IDH-mutantes" (tumores mais infiltrativos, mas de melhor prognóstico relativo, típicos de pacientes mais jovens) do glioblastoma "IDH-tipo selvagem" (mais agressivo, típico de pacientes mais velhos).</li>
+<li><strong>Codeleção 1p/19q:</strong> junto da mutação de IDH, define o oligodendroglioma — tumor com células em halo ("ovo frito") e vasculatura em "tela de galinheiro", de excelente prognóstico e boa resposta à terapia.</li>
+<li><strong>ATRX (retenção de expressão nuclear):</strong> critério "desejável" de diagnóstico do oligodendroglioma IDH-mutante e 1p/19q-codeletado.</li>
+<li><strong>Mutação do promotor TERT:</strong> citada tanto no oligodendroglioma (critério desejável) quanto no glioblastoma (ocorre em 72% dos casos, segundo a palestra).</li>
+<li><strong>Amplificação do gene EGFR:</strong> citada como ocorrendo em 35% dos glioblastomas.</li>
+<li><strong>MGMT (status de metilação do promotor):</strong> determina a resposta à temozolomida no regime de Stupp (ver <a class="cross-link" href="#s-tratamento">Princípios de tratamento</a>).</li>
+<li><strong>CTNNB1 (mutação da β-catenina) / BRAF p.V600E:</strong> marcadores diferenciais entre craniofaringioma adamantinomatoso (CTNNB1 positivo, BRAF ausente) e papilar.</li>
+</ul>
+
+<h3>Como aparecia historicamente × como é denominado hoje</h3>
+<div class="table-wrap">
+<table class="data-table" aria-label="Quadro comparativo entre nomenclatura histórica e atual em neuro-oncologia">
+<thead><tr><th>Como aparecia historicamente</th><th>Como é denominado/entendido hoje</th><th>Nota</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Grau I–IV (romanos)</td><td>Grau 1–4 (arábicos)</td><td>Mudança de notação da WHO CNS5 (2021); o conteúdo biológico por trás da graduação é o mesmo espírito, mas hoje incorpora critérios moleculares</td></tr>
+<tr><td class="td-label">"Glioblastoma multiforme (GBM)" isolado</td><td>"Glioblastoma, IDH-tipo selvagem, Grau 4"</td><td>Diagnóstico definido pela ausência de mutação de IDH, associada a critérios histológicos/moleculares (necrose, proliferação microvascular, TERT, EGFR, +7/-10)</td></tr>
+<tr><td class="td-label">Astrocitoma/oligodendroglioma por histologia isolada</td><td>Histologia + status de IDH + status de 1p/19q</td><td>A palestra já apresenta essa lógica integrada nos critérios essencial/desejável</td></tr>
+<tr><td class="td-label">"Adenoma hipofisário"</td><td>"PitNET" (termo preferencial desde 2022)</td><td>A palestra já usa "PitNETs" — não há desatualização real, apenas contexto histórico do termo</td></tr>
+<tr><td class="td-label">Meduloblastoma como entidade histológica única</td><td>4 subgrupos moleculares (WNT, SHH, Grupo 3, Grupo 4)</td><td>A palestra descreve apenas o grau histológico — simplificação didática apropriada, não um erro</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 4 — Nomenclatura histórica versus vigente, para os temas efetivamente cobertos pela palestra.</p>
+</div>
+</section>
+
+<section id="s-astrocitoma-pilocitico">
+<h2>Astrocitoma pilocítico (Grau 1)</h2>
+
+<figure class="plate-block">
+<img src="_imagens/rm-astrocitoma-pilocitico-cisto-nodulo-mural.jpg" loading="lazy" alt="RM em cortes axiais e sagitais mostrando lesão cística cerebelar com componente nodular, compatível com astrocitoma pilocítico" data-caption="RM de astrocitoma pilocítico cerebelar — lesão cística com nódulo mural." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 2</b> — RM (cortes axiais e sagitais) de astrocitoma pilocítico cerebelar — lesão cística com componente nodular, compatível com o padrão "cisto + nódulo mural" descrito no texto do slide. Sequência de aquisição não especificada na fonte. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<p><strong>Definição:</strong> glioma circunscrito (não difusamente infiltrativo), classificado como Grau 1 pela OMS — o glioma mais comum da infância. <strong>Faixa etária típica:</strong> predominantemente pediátrica. <strong>Localização:</strong> comum no hemisfério cerebelar de crianças; também surge nas vias ópticas (associado à Neurofibromatose tipo 1) e no hipotálamo. <strong>Apresentação clínica:</strong> decorrente de efeito de massa/hidrocefalia na fossa posterior quando cerebelar (cefaleia, ataxia, vômitos).</p>
+<p><strong>Imagem:</strong> lesão cística com nódulo mural de captação de contraste exuberante, tipicamente na fossa posterior. <strong>Histologia e biologia molecular:</strong> padrão bifásico (áreas compactas e frouxas), com células fusiformes finas ("pilocíticas") e <strong>Fibras de Rosenthal</strong> — achado histológico clássico e frequentemente cobrado. <strong>Diagnóstico diferencial:</strong> principal diferencial por localização (fossa posterior pediátrica) é o meduloblastoma — ver comparação em <a class="cross-link" href="#s-meduloblastoma">Meduloblastoma</a>.</p>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>Se a lesão for um cisto com nódulo mural, a remoção exclusiva do nódulo (sem necessidade de ressecar toda a parede cística) já é curativa — um conceito cirúrgico importante e específico deste tumor.</p>
+</div>
+
+<p><strong>Princípios de tratamento:</strong> excisão cirúrgica é o tratamento padrão. <strong>Prognóstico:</strong> excelente — sobrevida em 10 anos superior a 95% após remoção completa.</p>
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Cisto + nódulo mural em fossa posterior de criança, com Fibras de Rosenthal na histologia" = pensar primeiro em astrocitoma pilocítico, o glioma de melhor prognóstico entre os abordados nesta palestra.</p>
+</div>
+<p style="font-size:13px;color:var(--muted);font-family:var(--font-ui)"><strong>Erros comuns:</strong> confundir com meduloblastoma pela localização compartilhada (fossa posterior/cerebelo) — a diferenciação-chave está no padrão radiológico (cístico com nódulo mural × sólido de linha média) e no curso clínico (meses × semanas).</p>
+</section>
+
+<section id="s-astrocitoma-idh">
+<h2>Gliomas do adulto — astrocitoma IDH-mutante</h2>
+<p><strong>Definição:</strong> glioma difusamente infiltrativo definido pela presença de mutação em IDH1 (códon 132) ou IDH2 (códon 172), sem codeleção 1p/19q. <strong>Faixa etária típica:</strong> pacientes mais jovens que os portadores de glioblastoma. <strong>Localização:</strong> lobos frontal e temporal, segundo a palestra.</p>
+
+<figure class="plate-block">
+<img src="_imagens/rm-gliomas-grau-vs-glioblastoma.jpg" loading="lazy" alt="RM axial comparando lesões intra-axiais de gliomas de grau 2-3 (painel esquerdo, três cortes) com glioblastoma (painel direito, dois cortes), setas amarelas apontando as lesões" data-caption="RM axial comparando gliomas de grau 2-3 (esquerda) e glioblastoma (direita)." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 3</b> — RM axial comparando gliomas de grau 2–3 (painel esquerdo, três cortes) e glioblastoma IDH-tipo selvagem (painel direito, dois cortes), com setas amarelas indicando as lesões — uma das imagens de GBM mostra heterogeneidade compatível com necrose central. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<div class="kbox"><div class="klabel">Essencial — critérios diagnósticos (adaptados por analogia estrutural ao quadro do oligodendroglioma apresentado explicitamente pela palestra)</div>
+<p>Tumor difusamente infiltrativo; mutação de IDH1 ou IDH2; <strong>ausência</strong> de codeleção 1p/19q (o que o distingue do oligodendroglioma).</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>A WHO CNS5 (2021) permite graduar o astrocitoma IDH-mutante em <strong>2, 3 ou 4</strong>, incorporando a deleção homozigótica de <strong>CDKN2A/B</strong> como marcador molecular de pior prognóstico — refinamento posterior ao conteúdo da palestra, não cobrado como obrigatório, mas útil como contexto de evolução do tema. Fonte: Bevan C et al., "Updates on the WHO diagnosis of IDH-mutant glioma", <em>Journal of Neuro-Oncology</em>, 2023 (PMC10227121).</p>
+</div>
+
+<p><strong>Diagnóstico diferencial:</strong> oligodendroglioma IDH-mutante + 1p/19q-codeletado; glioblastoma IDH-tipo selvagem. <strong>Prognóstico:</strong> relativamente melhor que o do glioblastoma, dada a natureza IDH-mutante, mas variável conforme o grau (2 a 4).</p>
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Jovem + lobo frontal ou temporal + tumor infiltrativo" aponta primeiro para astrocitoma IDH-mutante, não para glioblastoma.</p>
+</div>
+</section>
+
+<section id="s-oligodendroglioma">
+<h2>Gliomas do adulto — oligodendroglioma IDH-mutante e codeletado 1p/19q</h2>
+<p><strong>Definição:</strong> glioma difusamente infiltrativo com dupla assinatura molecular: mutação de IDH <strong>e</strong> codeleção combinada dos braços cromossômicos 1p e 19q. <strong>Histologia:</strong> células com halo perinuclear característico ("ovo frito") e vasculatura em padrão de "tela de galinheiro" — dois achados histológicos clássicos e frequentemente cobrados.</p>
+<div class="kbox"><div class="klabel">Essencial — critérios diagnósticos</div>
+<p><strong>Essencial:</strong> tumor difusamente infiltrativo + mutação de IDH1 (códon 132) ou IDH2 (códon 172) + deleções combinadas em todo o braço de 1p e 19q. <strong>Desejável:</strong> perfil de metilação de DNA compatível; retenção da expressão nuclear de ATRX; mutação do promotor TERT.</p>
+</div>
+<p><strong>Prognóstico:</strong> descrito na palestra como "excelente prognóstico e resposta à terapia" — o melhor prognóstico entre os gliomas difusos do adulto abordados.</p>
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Ovo frito + tela de galinheiro + IDH-mutante + 1p/19q-codeletado" = oligodendroglioma, o glioma difuso de melhor prognóstico.</p>
+</div>
+<p style="font-size:13px;color:var(--muted);font-family:var(--font-ui)"><strong>Erros comuns:</strong> esquecer que a codeleção 1p/19q é obrigatória para esse diagnóstico — sem ela, mesmo com mutação de IDH, o diagnóstico é astrocitoma IDH-mutante, não oligodendroglioma.</p>
+</section>
+
+<section id="s-glioblastoma">
+<h2>Glioblastoma (GBM), IDH-tipo selvagem, Grau 4</h2>
+
+<figure class="plate-block">
+<img src="_imagens/histologia-necrose-em-palicada-glioblastoma.jpg" loading="lazy" alt="Histopatologia H&E em dois painéis: padrão hipercelular de gliomas grau 2-3 à esquerda, e área de necrose em paliçada rotulada no glioblastoma à direita" data-caption="Histopatologia (H&E): gliomas grau 2-3 (esquerda) vs. necrose em paliçada no glioblastoma (direita)." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 4</b> — Histopatologia (H&amp;E), dois painéis: campo hipercelular compatível com glioma grau 2–3 (esquerda) e área rotulada "necrose" no glioblastoma (direita), ilustrando um dos critérios diagnósticos essenciais do GBM. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<p><strong>Definição:</strong> "o tumor primário mais maligno e agressivo do SNC em adultos", segundo a própria palestra — glioma astrocítico com infiltração difusa, definido pela <strong>ausência</strong> de mutação de IDH (e de H3). <strong>Faixa etária típica:</strong> idade média de 62 anos; pico de incidência entre 55 e 85 anos. <strong>Frequência:</strong> 14% dos tumores cerebrais primários, segundo a palestra.</p>
+
+<div class="kbox"><div class="klabel">Essencial — imagem</div>
+<p>"Massa volumosa infiltrativa com grande área de necrose central envolvida por um anel espesso de realce ao contraste, associado a importante edema perilesional." Um dos padrões radiológicos mais cobrados em provas de graduação, por ser altamente característico.</p>
+</div>
+
+<p><strong>Histologia:</strong> hiperplasia, hipercelularidade, figuras de mitose, neovascularização (proliferação microvascular) e <strong>necrose</strong> — frequentemente em padrão de paliçada.</p>
+
+<div class="kbox"><div class="klabel">Essencial — critérios diagnósticos</div>
+<p><strong>Essencial:</strong> glioma astrocítico com infiltração difusa + IDH-tipo selvagem e H3-tipo selvagem + dois ou mais dos seguintes: proliferação microvascular; necrose (com ou sem paliçada); mutação do promotor TERT (72%); amplificação do gene EGFR (35%); alterações no número de cópias dos cromossomos +7/-10. <strong>Desejável:</strong> perfil de metilação de DNA compatível com glioblastoma IDH-tipo selvagem.</p>
+</div>
+
+<p><strong>Diagnóstico diferencial:</strong> astrocitoma IDH-mutante de alto grau — a distinção definitiva é sempre pelo status de IDH, não apenas pela imagem ou histologia isoladas, já que astrocitomas IDH-mutantes de grau 4 podem ter aparência histológica semelhante. <strong>Princípios de tratamento:</strong> cirurgia citorredutora seguida do regime de Stupp (ver <a class="cross-link" href="#s-tratamento">Princípios de tratamento</a>) — o tratamento adjuvante mais detalhado de toda a palestra.</p>
+
+<p><strong>Prognóstico:</strong> sobrevida mediana de 14,6 meses com o regime de Stupp completo (vs. 12,1 meses com radioterapia isolada); sobrevida em 5 anos de 9,8% (vs. 1,9% com radioterapia isolada). Pacientes com MGMT metilado: sobrevida mediana de 23,4 meses (vs. 12,6 meses nos não metilados).</p>
+
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Paciente idoso + massa infiltrativa com necrose central e realce em anel espesso + edema importante" = glioblastoma até prova em contrário — mas o diagnóstico definitivo depende da confirmação do status de IDH.</p>
+</div>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div>
+<p>Presumir que toda lesão com realce em anel é glioblastoma é um erro comum — abscesso cerebral e metástase única também podem apresentar esse padrão. A palestra não aborda esses diagnósticos diferenciais especificamente, mas é importante saber que existem na prática clínica real, mesmo fora do escopo desta palestra.</p>
+</div>
+</section>
+
+<section id="s-meningioma">
+<h2>Meningioma</h2>
+
+<figure class="plate-block">
+<img src="_imagens/rm-meningioma-cauda-dural.jpg" loading="lazy" alt="Slide didático com seis cortes de RM (A a F) de meningioma parassagital, com rótulos SSS (seio sagital superior) e seta apontando o sinal de cauda dural, ao lado de texto sobre origem do tumor na aracnoide e a Escala de Simpson" data-caption="RM multiplanar de meningioma parassagital, com sinal de cauda dural e a Escala de Simpson." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 5</b> — RM multiplanar (6 cortes, A–F) de meningioma parassagital, com rótulo "SSS" (seio sagital superior) e seta apontando o sinal de "cauda dural"; ao lado, o resumo da palestra sobre origem aracnóidea do tumor e a Escala de Simpson de ressecção cirúrgica. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<p><strong>Definição:</strong> "tumor primário intracraniano mais frequente", originado nas células da capa aracnoide — <strong>não na dura-máter</strong>, apesar da íntima relação anatômica com ela. <strong>Localização:</strong> ao longo do seio sagital superior/foice cerebral e convexidade, entre outras localizações intracranianas (a palestra ilustra 6 localizações distintas, sem detalhar cada uma em texto). <strong>Apresentação clínica:</strong> decorrente de efeito de massa focal, conforme a localização; pode ser assintomático e incidental (ver <a class="cross-link" href="#s-casos">Casos clínicos guiados</a>).</p>
+
+<div class="kbox"><div class="klabel">Essencial — imagem</div>
+<p>Lesão <strong>extra-axial</strong>, bem delimitada, com base de implantação dural larga, captação homogênea e intensa de contraste, e sinal de <strong>"cauda dural"</strong> (espessamento/realce da dura-máter adjacente à base de implantação).</p>
+</div>
+
+<p><strong>Histologia e biologia:</strong> geralmente tumor de crescimento lento e comportamento benigno — <strong>Grau 1 da OMS em 90% dos casos</strong>, segundo a palestra.</p>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>Atualizações cIMPACT-NOW (2025) esclarecem que mutação do promotor TERT e deleção homozigótica de CDKN2A/B classificam um meningioma como Grau 3, independentemente da histologia clássica — tema de grading molecular fora do escopo da palestra, mencionado aqui apenas como nota de contexto. Fonte: "cIMPACT-NOW update 8", <em>Neuro-Oncology</em>, 2025 (PMC11812049).</p>
+</div>
+
+<p><strong>Diagnóstico diferencial:</strong> dentro do escopo da palestra, o principal diferencial extra-axial no ângulo pontocerebelar é o schwannoma vestibular — ambos extra-axiais, mas com clínica, localização preferencial e achados radiológicos distintos.</p>
+
+<h3>Princípios de tratamento — Escala de Simpson</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>Grau de ressecção cirúrgica, com relação direta com a taxa de recidiva:</p>
+</div>
+<div class="table-wrap">
+<table class="data-table" aria-label="Escala de Simpson de grau de ressecção cirúrgica do meningioma">
+<thead><tr><th>Grau (Simpson)</th><th>Definição</th><th>Taxa de recidiva</th></tr></thead>
+<tbody>
+<tr><td class="td-label">I</td><td>Ressecção macroscópica completa do tumor, da dura-máter de inserção e do osso afetado</td><td>Menor taxa de recidiva</td></tr>
+<tr><td class="td-label">II</td><td>Ressecção macroscópica completa com coagulação (não ressecção) da dura-máter de inserção</td><td>Intermediária</td></tr>
+<tr><td class="td-label">III</td><td>Ressecção macroscópica sem ressecção ou coagulação dural (ex.: preservando o seio dural)</td><td>Maior que I/II</td></tr>
+<tr><td class="td-label">IV</td><td>Ressecção subtotal/parcial (indicado se o tumor envolver vasos ou nervos nobres)</td><td>Maior — tumor residual deliberado</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 5 — Escala de Simpson (1957), grau de ressecção cirúrgica do meningioma e taxa de recidiva associada, conforme apresentada na palestra.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>A Escala de Simpson, descrita originalmente em 1957, continua sendo referência prática amplamente usada; estudos contemporâneos discutem o limiar ótimo entre os graus I–III para prever recidiva com maior precisão, sem propor a substituição da hierarquia geral ensinada na palestra. Fonte: "Correction to: The Simpson grading — defining the optimal threshold for gross total resection in meningioma surgery" (PMC8976786).</p>
+</div>
+
+<p><strong>Prognóstico:</strong> favorável na maioria dos casos, especialmente com ressecção Simpson I.</p>
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Lesão extra-axial, captação homogênea, cauda dural" = meningioma; a conduta e o prognóstico dependem diretamente do grau de ressecção alcançável (Escala de Simpson), que por sua vez depende da localização e da relação com estruturas nobres.</p>
+</div>
+<p style="font-size:13px;color:var(--muted);font-family:var(--font-ui)"><strong>Erros comuns:</strong> achar que meningioma se origina da dura-máter (origina-se da aracnoide) e esquecer que nem todo meningioma precisa de tratamento imediato (ver vigilância ativa, adiante).</p>
+</section>
+
+<section id="s-schwannoma">
+<h2>Schwannoma vestibular (do ângulo pontocerebelar)</h2>
+<p><strong>Definição:</strong> tumor benigno da bainha do nervo auditivo, originado especificamente no <strong>ramo vestibular do VIII par craniano</strong> (vestibulococlear). <strong>Localização:</strong> ângulo pontocerebelar.</p>
+
+<figure class="plate-block">
+<img src="_imagens/histologia-antoni-a-b-schwannoma.jpg" loading="lazy" alt="Histopatologia H&E de schwannoma vestibular com rótulos sobrepostos indicando região Antoni A (mais celular e compacta) na parte superior e Antoni B (mais frouxa) na parte inferior do mesmo campo" data-caption="Histopatologia do schwannoma vestibular: padrões Antoni A e Antoni B no mesmo campo." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 6</b> — Histopatologia (H&amp;E) do schwannoma vestibular, campo único, com os dois padrões clássicos rotulados diretamente na imagem do slide: <strong>Antoni A</strong> (região superior, hipercelular e compacta) e <strong>Antoni B</strong> (região inferior, frouxa). Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<div class="kbox"><div class="klabel">Essencial — a tríade clássica</div>
+<p>(1) Perda auditiva neurossensorial unilateral de alta frequência (95% dos pacientes); (2) zumbido agudo ipsilateral (55%); (3) desequilíbrio leve/tontura (61%) — a <strong>vertigem rotatória clássica é incomum</strong>, o que surpreende muitos estudantes, já que o tumor se origina no nervo vestibular.</p>
+</div>
+
+<div class="kbox"><div class="klabel">Essencial — histologia</div>
+<p>Composto inteiramente por células de Schwann neoplásicas, dispostas em zonas hipercelulares compactas (<strong>Antoni A</strong>) com paliçadas nucleares (<strong>Corpos de Verocay</strong>) e áreas frouxas (<strong>Antoni B</strong>).</p>
+</div>
+
+<p><strong>Diagnóstico diferencial:</strong> meningioma do ângulo pontocerebelar — ambos extra-axiais nessa localização, mas o schwannoma tem a tríade auditiva/vestibular característica, enquanto o meningioma tende a se apresentar por outros mecanismos de efeito de massa e não tem relação obrigatória com o VIII par.</p>
+
+<div class="kbox"><div class="klabel">Essencial — estratégias por tamanho/idade</div>
+<p><strong>Observação (vigilância):</strong> tumores pequenos (&lt;1,5 cm), estáveis, ou em pacientes idosos. <strong>Cirurgia/microcirurgia:</strong> para preservação do VII par (nervo facial) e controle de lesões grandes. <strong>Radiocirurgia estereotáxica (SRS):</strong> opção altamente eficaz para tumores de médio porte.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>Diretrizes contemporâneas (AGREE II, 2024, referendando a diretriz EANO de 2020 como a de maior qualidade metodológica disponível) reforçam que tumores intracanaliculares e pequenos (&lt;2 cm) sem zumbido significativo são candidatos preferenciais à observação — um limiar de tamanho ligeiramente diferente (2 cm) do citado pela palestra (1,5 cm), mas com a mesma lógica geral de decisão por tamanho e estabilidade. Fonte: Lakshmipathy D et al., <em>Journal of Medical Imaging and Radiation Oncology</em>, 2024 (PubMed 38477433); EANO Guideline on Vestibular Schwannoma, 2020 (PMC6954440).</p>
+</div>
+
+<p><strong>Prognóstico:</strong> favorável, especialmente com diagnóstico precoce e conduta individualizada; o principal risco cirúrgico a ser manejado é a lesão do nervo facial (VII par), que corre próximo ao tumor no ângulo pontocerebelar/canal auditivo interno.</p>
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Perda auditiva unilateral progressiva + zumbido + desequilíbrio leve (sem vertigem rotatória franca)" = pensar em schwannoma vestibular; a conduta depende de tamanho, estabilidade e idade — nem todo caso precisa de cirurgia imediata.</p>
+</div>
+<p style="font-size:13px;color:var(--muted);font-family:var(--font-ui)"><strong>Erros comuns:</strong> esperar vertigem rotatória proeminente (é incomum); esquecer que o nervo em risco na cirurgia é o facial (VII par), não o próprio VIII par, que já está comprometido pelo tumor.</p>
+</section>
+
+<section id="s-pitnet">
+<h2>PitNETs (tumores neuroendócrinos da hipófise)</h2>
+
+<figure class="plate-block">
+<img src="_imagens/campimetria-hemianopsia-bitemporal-rm-selar.jpg" loading="lazy" alt="Painel com diagramas de campimetria mostrando perda de campo temporal bilateral, ilustração anatômica do quiasma óptico e estruturas vizinhas da base do crânio, e RM coronal de lesão de linha média na região selar" data-caption="Hemianopsia bitemporal e correlação anatômica com o quiasma óptico." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 7</b> — Painel com diagramas de campimetria (perda de campo temporal bilateral, compatível com hemianopsia bitemporal), ilustração anatômica clássica do quiasma óptico e estruturas vizinhas da base do crânio, e RM coronal de lesão de linha média na região selar. Dados de aquisição da RM (sequência, uso de contraste) não confirmados — canto da imagem cortado na fonte original, não presumidos aqui. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<p><strong>Definição:</strong> tumores da adeno-hipófise, hoje preferencialmente denominados PitNETs (Pituitary Neuroendocrine Tumors).</p>
+<p><strong>Classificação clínica:</strong> <strong>funcionantes (secretores)</strong> — apresentação mais precoce, por síndrome hormonal; exemplos citados: prolactinoma (amenorreia, galactorreia) e adenoma de ACTH (Doença de Cushing). <strong>Não funcionantes</strong> — apresentação mais tardia, por efeito de massa, provocando compressão do quiasma óptico e gerando a clássica hemianopsia bitemporal (perda do campo visual periférico bilateral).</p>
+
+<div class="kbox"><div class="klabel">Essencial — critérios diagnósticos</div>
+<p><strong>Essencial:</strong> localização selar ou suprasselar + características histológicas de tumor neuroendócrino de baixo grau, com destruição da estrutura acinar normal da glândula + subclassificação por imunorreatividade a hormônios hipofisários e/ou fatores de transcrição específicos de linhagem. <strong>Desejável:</strong> rompimento da fibra de reticulina; citoqueratinas de baixo peso molecular (especialmente em tumores somatotróficos e corticotróficos); índice de proliferação por contagem mitótica ou expressão de Ki-67 (MIB1).</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>A 5ª edição da WHO Classification of Endocrine and Neuroendocrine Tumours (2022) consagrou "PitNET" como termo preferencial (mantendo "adenoma hipofisário" como termo ainda aceito), com subtipagem por fatores de transcrição (PIT1, TPIT, SF1, GATA3, ERα) — nomenclatura que a própria palestra já adota, sem desatualização real. Fonte: "Overview of the 2022 WHO Classification of Pituitary Adenomas/Pituitary Neuroendocrine Tumors" (PubMed 36544040).</p>
+</div>
+
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Hemianopsia bitemporal em adulto" = pensar primeiro em lesão selar/suprasselar comprimindo o quiasma óptico — geralmente um PitNET não funcionante ou um craniofaringioma.</p>
+</div>
+</section>
+
+<section id="s-craniofaringioma">
+<h2>Craniofaringiomas</h2>
+<p><strong>Definição:</strong> tumores originados de remanescentes da <strong>bolsa de Rathke</strong>, na região selar/suprasselar. Dois subtipos, segundo a palestra:</p>
+
+<div class="table-wrap">
+<table class="data-table" aria-label="Comparação entre craniofaringioma adamantinomatoso e papilar">
+<thead><tr><th>Característica</th><th>Adamantinomatoso</th><th>Papilar</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Faixa etária</td><td>Mais comum em crianças</td><td>Quase exclusivamente em adultos</td></tr>
+<tr><td class="td-label">Composição</td><td>Cístico, com conteúdo em "óleo de motor", rico em cristais de colesterol</td><td>Predominantemente sólido</td></tr>
+<tr><td class="td-label">Imagem (TC)</td><td>Calcificações proeminentes — "a famosa regra dos 90%"</td><td>Menos associado a calcificações proeminentes (não detalhado explicitamente na palestra)</td></tr>
+<tr><td class="td-label">Marcador molecular</td><td>Epitélio escamoso não queratinizante benigno; retículo estrelado e/ou queratina úmida; imunorreatividade nuclear para β-catenina; CTNNB1 mutado; BRAF p.V600E ausente</td><td>Não detalhado com o mesmo nível de profundidade molecular na palestra</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 6 — Craniofaringioma adamantinomatoso × papilar, conforme apresentado na palestra.</p>
+</div>
+
+<div class="box-naoconfundir"><div class="blabel">Não confundir — a "regra dos 90%"</div>
+<p>Regra mnemônica frequentemente citada em neurorradiologia para o craniofaringioma adamantinomatoso: aproximadamente 90% são císticos, 90% têm calcificação e 90% captam contraste na porção sólida. A palestra cita apenas "proeminentes calcificações... a famosa regra dos 90%", sem detalhar os três componentes — este material não expande além do que está no slide.</p>
+</div>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div>
+<p>Os números exatos de cada componente da regra variam ligeiramente entre fontes; o essencial para a graduação é reconhecer o padrão geral (lesão selar cística, calcificada, em criança) como sugestivo de craniofaringioma adamantinomatoso.</p>
+</div>
+
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>"Criança + lesão selar cística e calcificada, conteúdo em óleo de motor" = craniofaringioma adamantinomatoso; "adulto + lesão selar predominantemente sólida" = craniofaringioma papilar (ou considerar também PitNET).</p>
+</div>
+</section>
+
+<section id="s-meduloblastoma">
+<h2>Meduloblastoma</h2>
+
+<figure class="plate-block">
+<img src="_imagens/rm-meduloblastoma-fossa-posterior.jpg" loading="lazy" alt="RM em quatro cortes sagitais e axiais mostrando massa sólida de linha média na fossa posterior, com marcadores amarelos indicando a lesão, compatível com meduloblastoma" data-caption="RM sagital e axial de meduloblastoma — massa sólida de linha média na fossa posterior." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 8</b> — RM (4 cortes: 2 sagitais, 2 axiais) de meduloblastoma, com marcadores indicando massa sólida de linha média na fossa posterior — compatível topograficamente com origem no teto do 4º ventrículo. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<p><strong>Definição:</strong> "o tumor cerebral maligno mais comum da infância" — classificado como <strong>Grau 4 da OMS</strong>. <strong>Faixa etária típica:</strong> primeira década de vida, com curso clínico curto (semanas) — contraste importante com o astrocitoma pilocítico, de curso mais insidioso.</p>
+
+<div class="box-naoconfundir"><div class="blabel">Não confundir — meduloblastoma × ependimoma</div>
+<p>O meduloblastoma surge do <strong>teto</strong> do 4º ventrículo — "ao contrário dos ependimomas, que surgem do <strong>assoalho</strong>", como a própria palestra destaca. Distinção topográfica clássica e frequentemente cobrada, embora o ependimoma em si não seja detalhado como tumor próprio nesta palestra.</p>
+</div>
+
+<p><strong>Apresentação clínica:</strong> decorrente de hidrocefalia obstrutiva aguda, por bloqueio da drenagem liquórica na fossa posterior — cefaleia progressiva, vômitos matinais, ataxia de tronco, papiledema.</p>
+
+<div class="kbox"><div class="klabel">Essencial — propensão de disseminação</div>
+<p>Alta propensão de disseminação <strong>precoce pelo líquor</strong>, ao longo de todo o neuroeixo (semeadura extramedular, também chamada de "metástases em gota"). Característica central que diferencia sua conduta terapêutica de praticamente todos os outros tumores abordados nesta palestra.</p>
+</div>
+
+<div class="kbox"><div class="klabel">Essencial — tratamento e conduta</div>
+<p>Ressecção cirúrgica máxima segura, seguida <strong>obrigatoriamente</strong> por radioterapia <strong>crânio-espinal</strong> (cobrindo todo o neuroeixo, não apenas o leito tumoral) e quimioterapia sistêmica adjuvante — em contraste direto com a lógica de tratamento local dos gliomas.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>A WHO CNS5 (2021) reclassificou o meduloblastoma em quatro grupos molecularmente distintos — <strong>WNT-ativado, SHH-ativado</strong> (subdividido por status de TP53), <strong>Grupo 3</strong> e <strong>Grupo 4</strong> —, com prognósticos marcadamente diferentes: sobrevida em 5 anos de até 95% no grupo WNT, contra 45–60% no Grupo 3. Pesquisa mais recente (2025) descreve refinamento adicional em até 12 subgrupos por perfil epigenômico. Essa estratificação molecular não é abordada pela palestra — simplificação didática apropriada ao nível da graduação, não um erro. Fonte: "Advancing Medulloblastoma Therapy in Pediatrics" (PMC12384759, 2024).</p>
+</div>
+
+<h3>Astrocitoma pilocítico × meduloblastoma na fossa posterior pediátrica</h3>
+<div class="table-wrap">
+<table class="data-table" aria-label="Comparação entre astrocitoma pilocítico e meduloblastoma na fossa posterior pediátrica">
+<thead><tr><th>Característica</th><th>Astrocitoma pilocítico</th><th>Meduloblastoma</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Grau OMS</td><td>1</td><td>4</td></tr>
+<tr><td class="td-label">Localização preferencial</td><td>Hemisfério cerebelar (lateral)</td><td>Linha média (teto do 4º ventrículo)</td></tr>
+<tr><td class="td-label">Padrão radiológico</td><td>Cístico, com nódulo mural</td><td>Sólido</td></tr>
+<tr><td class="td-label">Curso clínico</td><td>Mais lento (semanas a meses)</td><td>Curto (semanas)</td></tr>
+<tr><td class="td-label">Prognóstico</td><td>Excelente (sobrevida em 10 anos &gt;95%)</td><td>Reservado, variável por subgrupo molecular; requer tratamento multimodal agressivo</td></tr>
+<tr><td class="td-label">Disseminação liquórica</td><td>Não é característica central</td><td>Alta propensão, precoce</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 7 — Diferencial direto entre os dois tumores mais comuns de fossa posterior pediátrica abordados na palestra.</p>
+</div>
+
+<div class="kbox"><div class="klabel">Mensagem que o aluno deve guardar</div>
+<p>Criança + massa sólida de linha média na fossa posterior + curso clínico de poucas semanas + hidrocefalia aguda = pensar em meduloblastoma primeiro, com necessidade de investigar disseminação por todo o neuroeixo antes de definir o plano terapêutico completo.</p>
+</div>
+</section>
+
+<section id="s-tratamento">
+<h2>Princípios de tratamento</h2>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>A palestra organiza a conduta terapêutica geral em três eixos.</p>
+</div>
+
+<h3>Cirurgia</h3>
+<p>A craniotomia/microcirurgia é descrita como "a principal terapia de escolha", com três metas explícitas: (1) obter diagnóstico patológico definitivo; (2) aliviar a compressão local (edema e efeito de massa); (3) ressecção Total Macroscópica (<strong>GTR</strong>, <em>Gross Total Resection</em>) sempre que seguro.</p>
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>A expressão "sempre que seguro" é central: a extensão de ressecção é balanceada contra o risco de déficit neurológico permanente, especialmente em áreas eloquentes (motoras, de linguagem) ou próximas a estruturas nobres (nervos cranianos, grandes vasos). Isso explica por que, por exemplo, um schwannoma vestibular grande pode ser operado com ressecção subtotal deliberada para preservar o nervo facial, e por que um meningioma Simpson Grau IV é uma opção aceitável — não uma falha cirúrgica — quando o tumor envolve vasos ou nervos nobres.</p>
+</div>
+
+<h3>Terapias adjuvantes</h3>
+<p>Usadas após a cirurgia ou quando o tumor é inoperável (a palestra cita como exemplo de tumor inoperável o "glioma difuso de linha média", categoria não detalhada como tumor próprio nesta palestra). <strong>Radioterapia (XRT):</strong> radioterapia de feixe externo ou radiocirurgia focada (SRS). <strong>Quimioterapia:</strong> agentes alquilantes — exemplo citado: temozolomida, para glioblastomas.</p>
+
+<h3>O regime de Stupp — o protocolo mais detalhado da palestra</h3>
+
+<figure class="plate-block">
+<img src="_imagens/mecanismo-temozolomida-mgmt.jpg" loading="lazy" alt="Diagrama esquemático em inglês do mecanismo da temozolomida, mostrando o caminho do DNA tumoral pelo status de metilação do promotor MGMT até os desfechos celulares conforme o status de reparo de erro de pareamento" data-caption="Mecanismo de ação da temozolomida conforme o status de metilação do MGMT." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 9</b> — Regime de Stupp: diagrama do mecanismo de ação da temozolomida conforme o status de metilação do promotor MGMT — do DNA tumoral aos desfechos celulares (morte celular/pseudoprogressão vs. sobrevivência celular/possível hipermutação), conforme o status de reparo de erro de pareamento (MMR). Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>Para gliomas de alto grau recém-diagnosticados: cirurgia citorredutora seguida do "regime de Stupp" — radioterapia e quimioterapia <strong>concomitantes e adjuvantes</strong>. <strong>Início:</strong> dentro de seis semanas após o diagnóstico histológico. <strong>Radioterapia:</strong> 2 Gy por fração, uma vez ao dia, cinco dias por semana, por seis semanas — dose total de 60 Gy, com margem de 2–3 cm do volume alvo clínico. <strong>Quimioterapia:</strong> temozolomida (agente alquilante), mais eficaz em tumores com <strong>MGMT deficiente/metilado</strong> — a enzima MGMT normalmente repara o dano ao DNA causado pela alquilação; quando seu gene promotor está metilado (silenciado), o tumor perde essa capacidade de reparo, tornando-se mais sensível à quimioterapia.</p>
+</div>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico — por que o status de MGMT importa</div>
+<p>O mecanismo, descrito no diagrama da palestra: DNA tumoral → status de metilação do promotor MGMT → alquilação do DNA pela temozolomida → se houver deficiência de reparo de erro de pareamento (MMR deficiente), o desfecho é morte celular ou pseudoprogressão (resposta ao tratamento que pode mimetizar piora radiológica transitória); se o reparo estiver íntegro (MMR proficiente) mas MGMT não metilado, tende a haver sobrevivência celular e possível hipermutação. Essa é a lógica biológica por trás de por que "MGMT metilado" é um marcador de bom prognóstico e boa resposta à quimioterapia no glioblastoma.</p>
+</div>
+
+<p><strong>Resultados (segundo a palestra):</strong> sobrevida mediana de 14,6 meses com o regime completo vs. 12,1 meses com radioterapia isolada (benefício de 2,1 meses); sobrevida em 5 anos de 9,8% vs. 1,9%. O benefício de sobrevida ocorre <strong>independentemente</strong> da extensão de ressecção e do status de MGMT — mas pacientes com MGMT metilado (75% dos astrocitomas IDH-mutantes de grau 4, vs. 36% dos GBM IDH-tipo selvagem) têm sobrevida mediana de 23,4 meses, vs. 12,6 meses nos não metilados.</p>
+
+<div class="box-atualizacao"><div class="blabel">Atualização</div>
+<p>O regime de Stupp (Stupp et al., <em>NEJM</em>, 2005) continua sendo o padrão de tratamento adjuvante para glioblastoma recém-diagnosticado, referendado pelas diretrizes NCCN Central Nervous System Cancers (versão vigente em 2026). Uma adição relevante das diretrizes mais recentes é a recomendação de testagem de DNA tumoral no líquor para pacientes com glioma de alto grau inoperável, quando a biópsia não é viável — ferramenta diagnóstica de estado da arte, fora do escopo de prova de graduação.</p>
+</div>
+
+<h3 id="s-vigilancia">Vigilância ativa ("Watch and Wait")</h3>
+<div class="kbox"><div class="klabel">Essencial</div>
+<p>Conduta clínica reservada para <strong>tumores benignos, assintomáticos e pequenos, de crescimento lento</strong>: monitoramento rigoroso com exames neurológicos e RM de controle a <strong>cada 6–12 meses</strong>. Indicado explicitamente pela palestra para <strong>meningiomas incidentais</strong> ou <strong>schwannomas estáveis</strong>.</p>
+</div>
+
+<div class="box-raciocinio"><div class="blabel">Raciocínio clínico</div>
+<p>A vigilância ativa não é "não fazer nada" — é uma estratégia terapêutica deliberada, baseada no princípio de que a morbidade de uma intervenção (cirúrgica ou radioterápica) pode superar o benefício em um tumor de crescimento lento, sem sintomas, especialmente em pacientes idosos ou com comorbidades relevantes.</p>
+</div>
+
+<p><strong>Voltando à pergunta motivadora deste compêndio:</strong> o achado incidental de 1,2 cm, extra-axial, com base dural ampla, captação homogênea e cauda dural discreta, sem sintomas e sem efeito de massa relevante, é exatamente o padrão radiológico de <a class="cross-link" href="#s-meningioma">meningioma</a> — provavelmente Grau 1, dado que 90% dos meningiomas o são. A conduta correta não é operar imediatamente: é <strong>vigilância ativa</strong>, com RM de controle a cada 6–12 meses. Essa é, ao mesmo tempo, a mensagem final da palestra: "nem todo tumor de crescimento lento precisa de cirurgia imediata; a conduta deve balancear a biologia tumoral com a qualidade de vida do paciente."</p>
+
+<h3>Fatores que modificam a conduta</h3>
+<p>Ao longo da palestra, os seguintes fatores aparecem repetidamente como moduladores da decisão terapêutica, mesmo sem estarem reunidos em um único slide: idade do paciente, tamanho e estabilidade (crescimento) do tumor, presença ou ausência de sintomas, localização (proximidade de estruturas nobres como nervos cranianos e grandes vasos), grau histológico/molecular, e status de biomarcadores específicos (MGMT no glioblastoma).</p>
+</section>
+
+<section id="s-casos">
+<h2>Casos clínicos guiados</h2>
+<p>Seis casos que aplicam o raciocínio desenvolvido nas seções anteriores. Os Casos 1, 2 e 4 correspondem aos quiz interativos da própria palestra (Slides 22, 42 e 43), que <strong>não traziam gabarito oficial na fonte fotografada</strong> — as hipóteses diagnósticas apresentadas abaixo são elaboradas neste material, com base explícita nos critérios já ensinados, e não devem ser confundidas com resposta oficial do professor. Os Casos 3, 5 e 6 são elaborados como aplicação direta do conteúdo da palestra.</p>
+
+<div class="caso-card">
+<h4>Caso 1 — O menino com cefaleia matinal</h4>
+<p><strong>Apresentação:</strong> menino de 10 anos, cefaleia progressiva há 2 meses, episódios frequentes de vômitos matinais e instabilidade da marcha (ataxia de tronco). Ao exame: papiledema bilateral. RM de encéfalo: volumosa lesão cística na fossa posterior cerebelar, com nódulo mural de captação de contraste exuberante.</p>
+<div class="cl">Pergunta de raciocínio</div>
+<p>Este quadro é mais compatível com um tumor de crescimento lento ou rápido? A localização é de linha média ou lateral/hemisférica?</p>
+<div class="cl">Pistas relevantes</div>
+<p>Curso de 2 meses (relativamente insidioso, não de poucas semanas); lesão cística com nódulo mural (não sólida de linha média); localização cerebelar (não especifica linha média).</p>
+<div class="cl">Hipótese principal</div>
+<p>Astrocitoma pilocítico cerebelar (Grau 1).</p>
+<div class="cl">Diferenciais</div>
+<p>Meduloblastoma (também acomete fossa posterior em criança, mas tipicamente como massa sólida de linha média, com curso clínico mais curto e origem no teto do 4º ventrículo); ependimoma (citado apenas de passagem na palestra, origina-se do assoalho do 4º ventrículo).</p>
+<div class="cl">Princípio de conduta</div>
+<p>Excisão cirúrgica; se cisto com nódulo mural, a remoção exclusiva do nódulo pode ser curativa.</p>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div><p>Este caso corresponde ao Quiz 1 original da palestra (Slide 42), que não trazia gabarito na fonte fotografada.</p></div>
+</div>
+
+<div class="caso-card">
+<h4>Caso 2 — A mulher com primeira crise convulsiva</h4>
+<p><strong>Apresentação:</strong> mulher de 48 anos, crise epiléptica tônico-clônica generalizada recente (primeira crise na vida). Exame neurológico sem déficits focais evidentes. RM de crânio: lesão extra-axial, bem delimitada, aderida à foice cerebral (parafalcina), com base de implantação larga na dura-máter, captação homogênea e exuberante de contraste, e discreta cauda dural.</p>
+<div class="cl">Pergunta de raciocínio</div>
+<p>A lesão é intra-axial ou extra-axial? Os sinais radiológicos (base dural larga, cauda dural, captação homogênea) apontam para qual categoria de tumor?</p>
+<div class="cl">Hipótese principal</div>
+<p>Meningioma (provavelmente Grau 1).</p>
+<div class="cl">Diferenciais</div>
+<p>Glioblastoma (intra-axial, captação em anel com necrose — incompatível com o descrito); schwannoma vestibular (localização típica no ângulo pontocerebelar, não parafalcina); metástase (sem história oncológica prévia nem múltiplas lesões, hipótese menos apoiada pelos dados).</p>
+<div class="cl">Princípio de conduta</div>
+<p>Craniotomia e ressecção cirúrgica, buscando o maior grau possível na Escala de Simpson (idealmente Grau I) — a primeira crise convulsiva, isoladamente, não contraindica investigação e tratamento cirúrgico de lesão sintomática.</p>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div><p>Corresponde ao Quiz 2 original da palestra (Slide 43), sem gabarito oficial na fonte.</p></div>
+</div>
+
+<div class="caso-card">
+<h4>Caso 3 — O achado incidental no paciente idoso</h4>
+<p><strong>Apresentação:</strong> homem de 70 anos, RM de crânio solicitada por outro motivo, revela achado incidental: lesão extra-axial de 1,2 cm, base dural ampla, captação homogênea de contraste, discreta cauda dural, sem efeito de massa relevante, assintomático.</p>
+<div class="cl">Hipótese principal</div>
+<p>Meningioma pequeno, provavelmente Grau 1.</p>
+<div class="cl">Princípio de conduta</div>
+<p>Vigilância ativa, com RM de controle a cada 6–12 meses — exatamente o cenário que a palestra descreve como indicação explícita dessa estratégia. Este é o caso que fecha a <a class="cross-link" href="#s-tratamento">pergunta motivadora</a> deste compêndio.</p>
+</div>
+
+<div class="caso-card">
+<h4>Caso 4 — A mulher jovem com crise focal (o caso F.Z.)</h4>
+<p><strong>Apresentação:</strong> mulher, 38 anos, crise convulsiva — dado textual da legenda do slide-fonte, mostrando cortes de RM em visualizador de imagens, sem achado anotado com legibilidade suficiente na foto disponível.</p>
+<div class="cl">Hipótese principal</div>
+<p>Este material <strong>não afirma</strong> um diagnóstico específico para este caso, porque a imagem associada não permite leitura segura do achado. O valor pedagógico está no critério de investigação, não no diagnóstico final. Considerando a faixa etária e a localização mais comumente associada a crises epilépticas na palestra (lobos frontal/temporal), um glioma de menor grau é uma hipótese didaticamente razoável — mas isso é uma inferência pedagógica deste material, não uma afirmação da palestra sobre o caso específico.</p>
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado</div><p>O achado radiológico específico deste caso não foi capturado com legibilidade suficiente na foto disponível da fonte — não presuma um diagnóstico definitivo além do raciocínio de triagem. Por essa mesma razão de proveniência da imagem (rótulo com iniciais, idade e sexo de paciente visível no slide original), a imagem deste caso não foi publicada neste compêndio.</p></div>
+</div>
+
+<div class="caso-card">
+<h4>Caso 5 — A perda auditiva progressiva</h4>
+<p><strong>Apresentação:</strong> paciente adulto com perda auditiva neurossensorial unilateral progressiva, associada a zumbido agudo ipsilateral e leve desequilíbrio — sem vertigem rotatória proeminente.</p>
+<div class="cl">Hipótese principal</div>
+<p>Schwannoma vestibular (ângulo pontocerebelar).</p>
+<div class="cl">Princípio de conduta</div>
+<p>Depende do tamanho e da estabilidade — observação se pequeno/estável ou paciente idoso; cirurgia para lesões grandes (com atenção à preservação do nervo facial); radiocirurgia para tumores de médio porte.</p>
+</div>
+
+<div class="caso-card">
+<h4>Caso 6 — A hemianopsia bitemporal</h4>
+<p><strong>Apresentação:</strong> paciente com queixa visual, campimetria mostrando perda de campo temporal bilateral (padrão de hemianopsia bitemporal).</p>
+<div class="cl">Hipótese principal</div>
+<p>Lesão selar/suprasselar comprimindo o quiasma óptico — PitNET não funcionante ou craniofaringioma, a depender de outros dados (idade, composição cística/sólida, calcificação).</p>
+<div class="cl">Exame seguinte</div>
+<p>RM de sela túrsica com contraste, dedicada à região selar/suprasselar.</p>
+</div>
+</section>
+
+<section id="s-armadilhas">
+<h2>Armadilhas e conceitos que mudaram</h2>
+<p><strong>Informações antigas ainda úteis:</strong> a graduação histológica clássica (Grau I–IV, algarismos romanos) continua sendo um ponto de partida didático válido e é a forma como a própria palestra apresenta o tema — não é "errada", apenas incompleta frente ao diagnóstico integrado atual.</p>
+<p><strong>Termos que foram substituídos (ou estão em transição):</strong> "adenoma hipofisário" → "PitNET" como termo preferencial (a palestra já usa o termo atual); notação em algarismos romanos → arábicos na graduação da OMS.</p>
+<p><strong>Simplificações da palestra (didaticamente apropriadas, não erros):</strong> ausência de subgraduação molecular do astrocitoma IDH-mutante por CDKN2A/B; ausência de estratificação molecular do meduloblastoma em subgrupos WNT/SHH/Grupo 3/Grupo 4; ausência de grading molecular do meningioma (TERT/CDKN2A/B para Grau 3).</p>
+<p><strong>Afirmações dependentes de contexto:</strong> o limiar de tamanho para observação no schwannoma vestibular (1,5 cm na palestra) varia entre fontes (algumas diretrizes usam 2 cm); os percentuais epidemiológicos apresentados refletem um registro populacional específico (provavelmente CBTRUS/EUA) e não devem ser generalizados sem qualificação para outras populações.</p>
+<p><strong>Pontos que não devem ser decorados de maneira absoluta:</strong> os percentuais exatos da tríade clássica (68%/54%/26%) e das características do schwannoma vestibular (95%/55%/61%) são valores de referência de um conjunto de dados específico — o raciocínio clínico por trás deles é mais importante do que memorizar o número exato até a segunda casa decimal.</p>
+
+<div class="box-cuidado"><div class="blabel">⚠ Cuidado — pontos que precisam de validação humana especializada</div>
+<p>O material didático original foi construído a partir de fotografias de slides e de pesquisa bibliográfica independente, sem acesso ao professor responsável pela palestra. Os seguintes pontos permanecem como pendência, sinalizados aqui por transparência — nenhum foi resolvido por inferência deste compêndio:</p>
+<ol>
+<li><strong>Legendas numéricas das peças anatômicas de meninges</strong> — não recuperadas em nenhuma fonte disponível; a Fig. 10 abaixo usa legenda neutra por esse motivo.</li>
+<li><strong>Números exatos do abstract de congresso sobre meningiomas do sulco olfatório</strong> — leitura aproximada, não usados neste material.</li>
+<li><strong>Precisão de páginas específicas</strong> de Greenberg's Handbook of Neurosurgery, DeJong's e Neurototal — as citações a esses livros neste material são genéricas (compatibilidade conceitual), sem número de página confirmado.</li>
+<li><strong>Confirmação de que o Slide 5 (fora de escopo) não pertence a esta apresentação</strong> — mantido excluído por precaução.</li>
+<li><strong>Legenda da ilustração cirúrgica esquemática</strong> do schwannoma vestibular — ilegível nas fontes disponíveis.</li>
+</ol>
+</div>
+
+<figure class="plate-block wide">
+<img src="_imagens/peca-anatomica-meninges-encefalo.jpg" loading="lazy" alt="Peça anatômica macroscópica em corte coronal do encéfalo, com cinco estruturas numeradas de 1 a 5 por linhas de chamada, sem legenda de texto associada aos números" data-caption="Peça anatômica de meninges e encéfalo — numeração de estruturas não confirmada." onclick="openLightbox(this)">
+<div class="plate-caption"><b>Fig. 10</b> — Peça anatômica de meninges e encéfalo, corte coronal, com 5 estruturas numeradas no slide original. <strong>A numeração de estruturas não tem legenda de texto recuperável em nenhuma fonte disponível — omitida aqui por precaução</strong>, conforme o item 1 do quadro acima. Fonte: palestra LANCCILO — Tumores do Sistema Nervoso Central, Prof. Dr. Carlos Zicarelli (PUC).</div>
+</figure>
+</section>
+
+<section id="s-revisao">
+<h2>Revisão rápida</h2>
+<p>Versão compacta do compêndio, para revisão de véspera de prova — sem explicação, apenas os pontos que devem estar automatizados.</p>
+
+<h3>Fluxograma de abordagem</h3>
+<ol>
+<li><strong>Tempo de instalação:</strong> insidiosa (dias–semanas) → tumor · súbita (minutos) → AVC.</li>
+<li><strong>Localização pela clínica:</strong> qual lobo/região os sintomas sugerem?</li>
+<li><strong>Imagem:</strong> intra-axial ou extra-axial? Padrão de captação? Edema? Hidrocefalia?</li>
+<li><strong>Cruzar</strong> idade + localização + padrão de imagem → hipótese de tumor específico.</li>
+<li><strong>Conduta:</strong> cirurgia (GTR seguro) → adjuvância conforme grau/biomarcador → ou vigilância ativa.</li>
+</ol>
+
+<h3>Tabela-mestra dos tumores abordados</h3>
+<div class="table-wrap">
+<table class="data-table" aria-label="Tabela-mestra comparativa dos nove tumores abordados na palestra">
+<thead><tr><th>Tumor</th><th>Axialidade</th><th>Faixa etária</th><th>Achado-chave</th><th>Grau OMS</th></tr></thead>
+<tbody>
+<tr><td class="td-label">Astrocitoma pilocítico</td><td>Intra-axial</td><td>Pediátrico</td><td>Cisto + nódulo mural; Fibras de Rosenthal</td><td>1</td></tr>
+<tr><td class="td-label">Astrocitoma IDH-mutante</td><td>Intra-axial</td><td>Jovem-adulto</td><td>Frontal/temporal, infiltrativo</td><td>2–4</td></tr>
+<tr><td class="td-label">Oligodendroglioma</td><td>Intra-axial</td><td>Adulto</td><td>"Ovo frito" + "tela de galinheiro"; 1p/19q-codeletado</td><td>2–3</td></tr>
+<tr><td class="td-label">Glioblastoma IDH-selvagem</td><td>Intra-axial</td><td>55–85 anos</td><td>Necrose central + anel espesso + edema</td><td>4</td></tr>
+<tr><td class="td-label">Meningioma</td><td>Extra-axial</td><td>Adulto</td><td>Cauda dural, base dural larga, homogêneo</td><td>1 (90%)</td></tr>
+<tr><td class="td-label">Schwannoma vestibular</td><td>Extra-axial</td><td>Adulto</td><td>Perda auditiva + zumbido + Antoni A/B</td><td>1</td></tr>
+<tr><td class="td-label">PitNET</td><td>Selar</td><td>Adulto</td><td>Hemianopsia bitemporal ou síndrome hormonal</td><td>Baixo grau</td></tr>
+<tr><td class="td-label">Craniofaringioma adamantinomatoso</td><td>Selar/suprasselar</td><td>Criança</td><td>Cístico, calcificado, "óleo de motor"</td><td>1</td></tr>
+<tr><td class="td-label">Meduloblastoma</td><td>Intra-axial</td><td>Primeira década</td><td>Massa sólida de linha média + hidrocefalia aguda</td><td>4</td></tr>
+</tbody>
+</table>
+<p class="table-caption">Tabela 8 — Tabela-mestra de revisão, consolidando os nove tumores abordados no compêndio.</p>
+</div>
+
+<h3>Pares para não confundir</h3>
+<ul>
+<li><strong>Tumor × AVC:</strong> insidioso × súbito.</li>
+<li><strong>Meduloblastoma × ependimoma:</strong> teto × assoalho do 4º ventrículo.</li>
+<li><strong>Astrocitoma pilocítico × meduloblastoma:</strong> cístico/lateral/curso lento × sólido/linha média/curso curto.</li>
+<li><strong>Hemianopsia bitemporal × homônima:</strong> lesão quiasmática (selar) × lesão retroquiasmática.</li>
+<li><strong>Meningioma × dura-máter:</strong> origina-se da aracnoide, não da dura.</li>
+<li><strong>Grau × estágio:</strong> grau = agressividade biológica intrínseca; estágio = disseminação anatômica (pouco usado em tumor primário do SNC, exceto disseminação liquórica do meduloblastoma).</li>
+</ul>
+
+<h3>20 mensagens essenciais</h3>
+<ol class="mensagens-grid">
+<li><b>01</b>A maioria dos tumores cerebrais primários não é maligna (71% não malignos).</li>
+<li><b>02</b>Tumor = instalação gradual/insidiosa; AVC = instalação súbita.</li>
+<li><b>03</b>Cefaleia por tumor é classicamente pior pela manhã e piora com manobras que aumentam a PIC.</li>
+<li><b>04</b>Toda primeira crise convulsiva em adulto (&gt;20 anos) exige investigação de causa estrutural.</li>
+<li><b>05</b>O tecido cerebral não tem receptores de dor — a dor vem da dura-máter e dos vasos.</li>
+<li><b>06</b>Diplopia por VI par em HIC é sinal falso-localizatório, não localizatório direto.</li>
+<li><b>07</b>Hemianopsia bitemporal = pensar em lesão selar/quiasmática.</li>
+<li><b>08</b>Antes de tudo, pergunte: a lesão é intra-axial ou extra-axial?</li>
+<li><b>09</b>Cauda dural + base dural larga + captação homogênea = meningioma.</li>
+<li><b>10</b>Necrose central + anel espesso de captação + edema importante = glioblastoma.</li>
+<li><b>11</b>Cisto com nódulo mural em fossa posterior de criança = pensar em astrocitoma pilocítico.</li>
+<li><b>12</b>Massa sólida de linha média em fossa posterior de criança, curso curto = pensar em meduloblastoma.</li>
+<li><b>13</b>Meduloblastoma dissemina precocemente pelo líquor — exige radioterapia crânio-espinal.</li>
+<li><b>14</b>IDH-mutante × IDH-tipo selvagem é o eixo central da classificação molecular dos gliomas do adulto.</li>
+<li><b>15</b>1p/19q-codeletado + IDH-mutante define o oligodendroglioma — melhor prognóstico entre os gliomas difusos.</li>
+<li><b>16</b>MGMT metilado prediz melhor resposta à temozolomida no glioblastoma.</li>
+<li><b>17</b>O regime de Stupp combina radioterapia e temozolomida concomitantes e adjuvantes.</li>
+<li><b>18</b>Meningioma origina-se da aracnoide, não da dura-máter.</li>
+<li><b>19</b>Escala de Simpson: quanto mais completa a ressecção (incluindo dura e osso), menor a recidiva.</li>
+<li><b>20</b>Vigilância ativa é uma conduta terapêutica ativa e válida — nem todo tumor de crescimento lento precisa de tratamento imediato.</li>
+</ol>
+</section>
+
+<section id="s-mudou">
+<h2>O que mudou em neuro-oncologia</h2>
+<p>Complemento de atualização — pesquisa com data-limite em 01/09/2026 — que localiza, para cada tema abordado na palestra, o que a literatura mais recente acrescenta, relativiza ou preserva. Nenhum item aqui amplia o escopo de conteúdo exigível além do que a palestra já cobre; a maioria dos casos confirma que o conteúdo permanece válido, não aponta divergência.</p>
+
+<div class="box-atualizacao"><div class="blabel">1. Classificação geral (WHO CNS5)</div>
+<p>A 5ª edição da classificação da OMS (2021) é a edição vigente — sem "WHO CNS6" publicada até 01/09/2026. Classificadores moleculares por metilação de DNA (ex.: Heidelberg CNS Tumor Methylation Classifier) evoluíram de 91 para 184 subclasses moleculares reconhecidas — tecnologia ainda concentrada em centros de referência, não exigida na graduação. <strong>Impacto prático:</strong> nenhuma mudança de conteúdo cobrável, apenas nota de notação e contexto tecnológico.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">2. Astrocitoma IDH-mutante — grading molecular</div>
+<p>A WHO CNS5 permite graduar o astrocitoma IDH-mutante em 2, 3 ou 4, incorporando deleção homozigótica de CDKN2A/B como marcador de pior prognóstico — antes, a graduação era só histológica. <strong>Impacto prático:</strong> a distinção IDH-mutante × IDH-tipo selvagem ensinada na palestra continua sendo o ponto de partida correto e suficiente para a graduação; a subgraduação por CDKN2A/B é refinamento de manejo especializado.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">3. Meningioma — grading molecular (grau 3)</div>
+<p>Atualizações cIMPACT-NOW (2025) esclarecem que TERT + CDKN2A/B classificam meningioma como Grau 3, independentemente da histologia clássica. <strong>Impacto prático:</strong> tema fora do escopo da palestra — mencionado apenas como nota de contexto.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">4. Escala de Simpson — relevância prática atual</div>
+<p>A escala, de 1957, continua amplamente usada; estudos contemporâneos discutem o limiar ótimo entre os graus I–III para prever recidiva com maior precisão, sem propor substituição da hierarquia geral. <strong>Impacto prático:</strong> a lógica da escala (quanto mais completa a ressecção, incluindo dura e osso, menor a recidiva) permanece válida e é o que deve ser dominado na graduação.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">5. Schwannoma vestibular — diretrizes de conduta</div>
+<p>Revisões de diretrizes (AGREE II, 2024) reforçam observação para tumores intracanaliculares e pequenos (&lt;2 cm) sem zumbido significativo, citando a EANO (2020) como referência de maior qualidade disponível — busca específica não localizou edição EANO mais recente até 01/09/2026. <strong>Impacto prático:</strong> a lógica de decisão da palestra permanece alinhada; o limiar numérico exato (1,5 cm vs. ~2 cm) varia entre fontes e não deve ser tratado como valor absoluto único.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">6. PitNETs — terminologia e classificação</div>
+<p>A 5ª edição da WHO Classification of Endocrine and Neuroendocrine Tumours (2022) consagrou "PitNET" como termo preferencial, com subtipagem por linhagem celular e fatores de transcrição (PIT1, TPIT, SF1, GATA3, ERα). <strong>Impacto prático:</strong> a palestra já estava alinhada com a nomenclatura vigente — não há desatualização real.</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">7. Meduloblastoma — subgrupos moleculares</div>
+<p>A WHO CNS5 estratifica o meduloblastoma em quatro subgrupos moleculares (WNT, SHH, Grupo 3, Grupo 4), com sobrevida em 5 anos de até 95% (WNT) vs. 45–60% (Grupo 3); pesquisa de 2025 descreve refinamento em até 12 subgrupos por perfil epigenômico. <strong>Impacto prático:</strong> a palestra não está errada — é simplificação didática apropriada ao nível da graduação; a estratificação molecular é conteúdo de aprofundamento (oncologia pediátrica/neuropatologia).</p>
+</div>
+
+<div class="box-atualizacao"><div class="blabel">8. Regime de Stupp e NCCN</div>
+<p>O regime de Stupp (2005) continua o padrão de tratamento adjuvante para GBM recém-diagnosticado, referendado pelo NCCN (versão vigente em 2026, atualizada em abril/2026). Adição relevante: recomendação de testagem de DNA tumoral no líquor para glioma de alto grau inoperável quando a biópsia não é viável. <strong>Impacto prático:</strong> nenhuma mudança no conteúdo central ensinado; a testagem por DNA liquórico é ferramenta de estado da arte, fora do escopo de prova.</p>
+</div>
+
+<div class="box-aprofundar"><div class="blabel">Para aprofundar — pontos sem mudança relevante identificada</div>
+<p>Checados nesta rodada e sem divergência relevante com a literatura atual: tríade clínica de apresentação, fisiopatologia da hipertensão intracraniana, semiologia por lobo cerebral, histologia geral do SNC, critérios essenciais/desejáveis de diagnóstico de oligodendroglioma e glioblastoma, histologia do astrocitoma pilocítico (Fibras de Rosenthal, padrão bifásico), histologia do schwannoma (Antoni A/B, Corpos de Verocay), craniofaringioma adamantinomatoso × papilar, e princípios gerais de conduta terapêutica.</p>
+</div>
+</section>
+
+<section id="s-autoavaliacao">
+<h2>Autoavaliação</h2>
+<p>Quinze questões selecionadas do banco original da liga, cobrindo os principais blocos temáticos da palestra, sem repetir os casos clínicos guiados. Estas 15 questões são reproduzidas aqui como material de revisão embutido — <strong>não</strong> são as mesmas questões (nem parte delas) que o banco canônico de 70 perguntas do projeto de Questões; para praticar o conjunto completo, ver <a class="cross-link" href="#s-praticar">Praticar questões</a>.</p>
+
+<ol>
+<li>Segundo os dados de incidência apresentados na palestra, a taxa média anual de tumores cerebrais primários (EUA) e a distribuição entre malignos e não malignos correspondem a: A) 24,25 por 100.000 hab., 29% malignos e 71% não malignos B) 17,18 por 100.000 hab., 50%/50% C) 7,06 por 100.000 hab., 71% malignos D) 29 por 100.000 hab., 24,25%/75,75% E) 24,25 por 100.000 hab., 71% malignos e 29% não malignos</li>
+<li>Sobre a tríade clássica de apresentação clínica: A) Cefaleia ocorre em 68% dos casos, pior à noite B) Crises epilépticas em 54%, raramente focais C) Déficit progressivo em 68%, hemiparesia (45%) como mais comum D) Déficit progressivo em 26%, instalação aguda E) Cefaleia é o componente mais raro (26%)</li>
+<li>Um paciente com lesão restrita ao lobo frontal pode apresentar: A) Hemianopsia homônima, agnosias, apraxias B) Alucinações auditivas, déjà-vu, memória C) Déficits de campo visual e ataxia troncular D) Abulia, alterações de personalidade e, se dominante, disfasia E) Quadrantopsia superior e crises convulsivas</li>
+<li>Paciente com HIC desenvolve diplopia — achado atribuído a qual nervo craniano? A) III par B) IV par C) VI par D) II par E) V par</li>
+<li>A categoria "Metástases" da classificação da palestra inclui disseminação para: A) Osso e couro cabeludo, exclusivamente B) Apenas meninges C) Apenas parênquima cerebral D) Apenas líquor, sem parênquima E) Parênquima cerebral, parênquima da medula e meninges</li>
+<li>O "oligodendroglioma puro", exemplo na tabela de graus da palestra, corresponde a: A) Grau IV B) Grau II C) Não consta na tabela D) Grau III E) Grau I</li>
+<li>O astrocitoma IDH-mutante é caracterizado, segundo a palestra, como: A) Exclusivo da fossa posterior pediátrica B) Codeleção 1p/19q obrigatória C) Halo em "ovo frito" e "tela de galinheiro" D) Mais maligno do SNC, pico 55–85 anos E) Infiltrativo, jovens, lobos frontal e temporal</li>
+<li>A neurorradiologia clássica do glioblastoma IDH-tipo selvagem é descrita como: A) Extra-axial com cauda dural, sem necrose B) Cística cerebelar com nódulo mural C) Massa infiltrativa com necrose central, anel espesso e edema perilesional D) Sólida de linha média, sem realce E) Selar com calcificações e "óleo de motor"</li>
+<li>O padrão de tratamento para gliomas de alto grau recém-diagnosticados ("regime de Stupp") consiste em: A) RT + QT concomitantes e adjuvantes, em até 6 semanas B) SRS exclusiva, sem QT C) Apenas temozolomida, sem RT D) Vigilância ativa E) Apenas RT isolada</li>
+<li>A granulação aracnóidea, segundo a ilustração da palestra, desempenha qual função? A) Localizada só na medula espinal B) Atravessa a dura-máter, conectando espaço subaracnóideo ao seio venoso, permitindo absorção do líquor C) Bloqueia a comunicação subaracnóideo-venosa D) Sem relação anatômica com o seio venoso E) Produz o líquor a partir do plexo coróide</li>
+<li>Ressecção macroscópica completa do meningioma incluindo dura de inserção e osso corresponde, na Escala de Simpson, ao: A) Grau III B) Grau I, menor recidiva C) Grau IV D) A escala não se aplica E) Grau II</li>
+<li>A conduta de observação no schwannoma vestibular é indicada, segundo a palestra, para: A) Qualquer tamanho em jovem assintomático B) Tumores de médio porte, alternativa exclusiva à SRS C) Só com comprometimento do nervo facial D) Tumores grandes, para evitar cirurgia de urgência E) Tumores pequenos (&lt;1,5 cm), estáveis, ou em idosos</li>
+<li>Entre os PitNETs funcionantes, a palestra cita: A) Meduloblastomas ectópicos selares B) Prolactinomas e adenoma de ACTH C) Meningiomas e schwannomas selares D) Craniofaringioma adamantinomatoso e papilar E) Astrocitomas pilocíticos do hipotálamo</li>
+<li>O meduloblastoma é descrito como o tumor maligno mais comum da infância, classificado como: A) Grau 3, terceira década B) Grau 2, adultos jovens C) Grau 4, primeira década, curso curto (semanas) D) Grau 1, curso lento (anos) E) Grau 4, exclusivo &gt;60 anos</li>
+<li>Homem de 70 anos, achado incidental de lesão extra-axial de 1,2 cm, base dural ampla, captação homogênea, discreta cauda dural, assintomático. Hipótese e conduta mais adequadas: A) Astrocitoma pilocítico; RT crânio-espinal B) Metástase; investigação oncológica de urgência C) Meduloblastoma; cirurgia de urgência + RT crânio-espinal D) Glioblastoma; cirurgia + regime de Stupp E) Meningioma pequeno, provavelmente Grau 1; vigilância ativa com RM a cada 6–12 meses</li>
+</ol>
+
+<button class="gabarito-toggle" onclick="document.getElementById('gab-15').classList.toggle('open')">Mostrar/ocultar gabarito comentado</button>
+<div class="gabarito" id="gab-15">
+<div class="table-wrap">
+<table class="data-table" aria-label="Gabarito comentado das 15 questões de autoavaliação">
+<thead><tr><th>Questão</th><th>Resposta</th><th>Comentário resumido</th></tr></thead>
+<tbody>
+<tr><td class="td-label">1</td><td>A</td><td>24,25/100.000; 29% malignos, 71% não malignos — maioria dos tumores primários não é maligna.</td></tr>
+<tr><td class="td-label">2</td><td>C</td><td>Déficit progressivo em 68%, hemiparesia (45%) como manifestação mais comum.</td></tr>
+<tr><td class="td-label">3</td><td>D</td><td>Frontal: abulia, alterações de personalidade, disfasia (se dominante).</td></tr>
+<tr><td class="td-label">4</td><td>C</td><td>VI par (abducente) — sinal falso-localizatório clássico de HIC.</td></tr>
+<tr><td class="td-label">5</td><td>E</td><td>Parênquima cerebral + parênquima da medula + meninges.</td></tr>
+<tr><td class="td-label">6</td><td>B</td><td>Oligodendroglioma puro está na tabela como exemplo de Grau II.</td></tr>
+<tr><td class="td-label">7</td><td>E</td><td>Tumor infiltrativo, jovens, lobos frontal e temporal — ver nota de atualização sobre CDKN2A/B.</td></tr>
+<tr><td class="td-label">8</td><td>C</td><td>Necrose central + anel espesso de realce + edema perilesional — padrão clássico do GBM.</td></tr>
+<tr><td class="td-label">9</td><td>A</td><td>Radioterapia + temozolomida concomitantes e adjuvantes, início em até 6 semanas.</td></tr>
+<tr><td class="td-label">10</td><td>B</td><td>A granulação aracnóidea atravessa a dura-máter, conectando espaço subaracnóideo ao seio venoso.</td></tr>
+<tr><td class="td-label">11</td><td>B</td><td>Ressecção completa + dura + osso = Simpson Grau I, menor taxa de recidiva.</td></tr>
+<tr><td class="td-label">12</td><td>E</td><td>Tumores pequenos (&lt;1,5 cm), estáveis, ou em idosos — ver nota sobre limiares de tamanho.</td></tr>
+<tr><td class="td-label">13</td><td>B</td><td>Prolactinoma e adenoma de ACTH são os exemplos citados de PitNETs funcionantes.</td></tr>
+<tr><td class="td-label">14</td><td>C</td><td>Grau 4, primeira década de vida, curso curto — ver nota sobre subgrupos moleculares.</td></tr>
+<tr><td class="td-label">15</td><td>E</td><td>Padrão radiológico de meningioma pequeno, incidental e assintomático = vigilância ativa.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="s-praticar">
+<h2>Praticar questões</h2>
+<div class="praticar-card">
+<p style="font-family:var(--font-ui);color:var(--text);font-weight:600;margin-bottom:4px">Banco completo: 70 questões sobre Tumores do Sistema Nervoso Central</p>
+<p>As 15 questões da seção anterior são uma amostra de revisão embutida neste compêndio. O banco completo — todas as 70 questões (<code>tumores-snc-01</code> a <code>tumores-snc-70</code>), com gabarito comentado e registro de desempenho — já existe no banco canônico do projeto irmão de Questões, fora deste repositório.</p>
+<a class="praticar-btn" id="praticar-link" href="#" target="_blank" rel="noopener">Praticar as 70 questões →</a>
+<p class="praticar-note">Abre a sessão dinâmica de todas as 70 questões deste tema no site de Questões. O link será ativado quando o site de Questões for publicado (ver nota no código-fonte desta página) — até lá, o botão aponta para um domínio de placeholder.</p>
+</div>
+</section>
+
+<section id="s-referencias">
+<h2>Referências</h2>
+
+<div class="ref-layer">
+<h3>Ponto de entrada</h3>
+<div class="ref-item"><span class="rtype">Fonte primária</span><br><span class="rtitle">Zicarelli, Carlos Alexandre Martins — Tumores do Sistema Nervoso Central: Abordagem Simplificada para Estudantes de Medicina</span>. Palestra, LANCCILO — Liga Acadêmica de Neurologia, Neurocirurgia e Neuropediatria de Londrina, PUCPR.<br><span class="rnote">Fonte-base integral deste compêndio: 44 slides fotografados (excluído o Slide 5, fora de escopo). Todo o conteúdo das seções 3 a 12 deriva diretamente dela, salvo indicação explícita de "Atualização".</span></div>
+<div class="ref-item"><span class="rtype">Livro-texto</span><br><span class="rtitle">Greenberg, Mark S. — Handbook of Neurosurgery</span>, 10ª ed.<br><span class="rnote">Citado de forma genérica em notas de compatibilidade conceitual (tríade clínica, HIC, VI par como sinal falso-localizatório, apresentação de schwannoma vestibular e astrocitoma pilocítico). Não consultado página a página nesta revisão — citações sem número de página confirmado.</span></div>
+</div>
+
+<div class="ref-layer">
+<h3>Aprofundamento</h3>
+<div class="ref-item" id="ref-who-cns5"><span class="rtype">Classificação</span><br><span class="rtitle">WHO Classification of Tumours Editorial Board — The 2021 WHO Classification of Tumors of the Central Nervous System: a summary</span>. <em>Neuro-Oncology</em>, 2021.<br><span class="rnote">Base da classificação integrada (histológica + molecular) discutida em toda a seção 7 e nas notas de atualização de cada tumor. PMC8328013.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">Bevan, C. et al. — Updates on the WHO diagnosis of IDH-mutant glioma</span>. <em>Journal of Neuro-Oncology</em>, 2023.<br><span class="rnote">Base da nota de atualização sobre grading do astrocitoma IDH-mutante por CDKN2A/B. PMC10227121.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">cIMPACT-NOW Update 8 — Clarifications on molecular risk parameters and recommendations for WHO grading of meningiomas</span>. <em>Neuro-Oncology</em>, 2025.<br><span class="rnote">Base da nota de atualização sobre grading molecular do meningioma (TERT, CDKN2A/B). PMC11812049.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">"Correction to: The Simpson grading — defining the optimal threshold for gross total resection in meningioma surgery."</span><br><span class="rnote">Base da nota de atualização sobre a relevância prática atual da Escala de Simpson. PMC8976786.</span></div>
+<div class="ref-item"><span class="rtype">Classificação</span><br><span class="rtitle">WHO Classification of Endocrine and Neuroendocrine Tumours</span>, 5ª ed., 2022.<br><span class="rnote">Base da nomenclatura "PitNET" e da nota de atualização correspondente; ver também Casar-Borota O. et al., <em>Brain Pathology</em>, 2025, e "Overview of the 2022 WHO Classification of Pituitary Adenomas/Pituitary Neuroendocrine Tumors" (PubMed 36544040).</span></div>
+<div class="ref-item"><span class="rtype">Diretriz</span><br><span class="rtitle">EANO — Guideline on the Diagnosis and Treatment of Vestibular Schwannoma</span>. <em>Neuro-Oncology</em>, 2020.<br><span class="rnote">Referência metodológica de maior qualidade disponível sobre conduta em schwannoma vestibular. PMC6954440.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">Lakshmipathy, D. et al. — Managing vestibular schwannomas with radiosurgery and radiotherapy: AGREE II appraisal of clinical practice guidelines</span>. <em>Journal of Medical Imaging and Radiation Oncology</em>, 2024.<br><span class="rnote">Base da nota de atualização sobre limiar de tamanho (&lt;2 cm) para observação no schwannoma vestibular. PubMed 38477433.</span></div>
+<div class="ref-item"><span class="rtype">Diretriz</span><br><span class="rtitle">NCCN Clinical Practice Guidelines in Oncology — Central Nervous System Cancers</span>, versão 1.2026/2.2026.<br><span class="rnote">Referenda o regime de Stupp como padrão de tratamento adjuvante do glioblastoma; base da nota sobre testagem de DNA tumoral em líquor.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">Stupp, R. et al. — Radiotherapy plus Concomitant and Adjuvant Temozolomide for Glioblastoma</span>. <em>New England Journal of Medicine</em>, 2005.<br><span class="rnote">Estudo original do regime de Stupp, base dos números de sobrevida citados na palestra e neste compêndio. Não acessado por leitura direta nesta revisão — conteúdo confirmado por consistência cruzada com os números já apresentados na palestra.</span></div>
+</div>
+
+<div class="ref-layer">
+<h3>Consulta especializada</h3>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">"Advancing Medulloblastoma Therapy in Pediatrics: Integrative Molecular Classification and Emerging Treatments."</span> 2024.<br><span class="rnote">Base da nota de atualização sobre os quatro subgrupos moleculares do meduloblastoma (WNT, SHH, Grupo 3, Grupo 4). PMC12384759.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">"Strategies for the Molecular Classification of Medulloblastoma."</span> 2025.<br><span class="rnote">Refinamento adicional em até 12 subgrupos por perfil epigenômico, citado como fronteira de pesquisa em oncologia pediátrica. PMC12730644.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">RadioGraphics — Major Changes in 2021 World Health Organization Classification of Central Nervous System Tumors.</span><br><span class="rnote">Referência de apoio geral sobre as mudanças da WHO CNS5, não usada como base isolada de nenhuma afirmação clínica.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">AJNR — Meningioma: Molecular Updates from the 2021 WHO Classification of CNS Tumors and Imaging Correlates.</span><br><span class="rnote">Referência de apoio geral sobre grading molecular de meningioma.</span></div>
+<div class="ref-item"><span class="rtype">Artigo</span><br><span class="rtitle">"Large vestibular schwannoma treated using a cranial nerve sparing approach... ISRS practice guidelines."</span><br><span class="rnote">Contexto sobre definição de tumor grande (&gt;30 mm) e resultados de abordagem combinada em schwannoma vestibular. PMC12106484.</span></div>
+<div class="ref-item"><span class="rtype">Fonte primária</span><br><span class="rtitle">Livros locais não consultados página a página nesta revisão</span>: DeJong's The Neurologic Examination; Neurototal (versão final).<br><span class="rnote">Citados no material original como parte da biblioteca de referência do curso, sem necessidade de correção de conteúdo semiológico que exigisse consulta específica nesta rodada.</span></div>
+</div>
+
+</section>
+
+</div>
+</div>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button id="lightbox-close" onclick="closeLightbox()" aria-label="Fechar">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+</div>
+
+<button id="back-btn" onclick="backToRead()">← Voltar à leitura</button>
+
+<script>
+/* TODO: atualizar quando o site de Questões (projeto irmão OneDrive/Questões) for publicado no GitHub
+   Pages — hoje esse projeto não tem remote/Pages configurado, então não existe URL pública real. */
+var QUESTOES_BASE_URL = 'https://SEU-DOMINIO-AQUI/questoes/';
+(function(){
+  var href = QUESTOES_BASE_URL + '#/sessao?tema=' + encodeURIComponent('Tumores do Sistema Nervoso Central') + '&tamanho=all';
+  var link = document.getElementById('praticar-link');
+  if(link) link.setAttribute('href', href);
+})();
+
+function toggleSidebar(){
+  var sidebar = document.getElementById('sidebar');
+  var bodyWrap = document.getElementById('body-wrap');
+  var collapsed = sidebar.classList.toggle('collapsed');
+  bodyWrap.classList.toggle('sidebar-collapsed', collapsed);
+  try{ sessionStorage.setItem('sidebar-collapsed', collapsed ? '1' : '0'); }catch(e){}
+  document.getElementById('toggle-btn').textContent = collapsed ? '▶' : '◀';
+}
+(function(){
+  try{
+    if(sessionStorage.getItem('sidebar-collapsed') === '1'){
+      document.getElementById('sidebar').classList.add('collapsed');
+      document.getElementById('body-wrap').classList.add('sidebar-collapsed');
+      document.getElementById('toggle-btn').textContent = '▶';
+    }
+  }catch(e){}
+})();
+
+var mobOpen = document.getElementById('mob-open');
+if(mobOpen){
+  mobOpen.addEventListener('click', function(){
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+}
+
+var progressBar = document.getElementById('progress-bar');
+function updateProgress(){
+  var scrollTop = window.scrollY || document.documentElement.scrollTop;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight > 0 ? (scrollTop/docHeight*100) : 0) + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+var sideLinks = document.querySelectorAll('a.sl[href^="#"]');
+var sections = Array.from(document.querySelectorAll('section[id]'));
+function updateActive(){
+  var scrollY = window.scrollY || window.pageYOffset;
+  var offset = 80;
+  var current = sections[0];
+  for(var i=0;i<sections.length;i++){
+    if(sections[i].getBoundingClientRect().top + scrollY <= scrollY + offset) current = sections[i];
+  }
+  sideLinks.forEach(function(l){ l.classList.remove('active'); });
+  var a = document.querySelector('a.sl[href="#'+current.id+'"]');
+  if(a) a.classList.add('active');
+}
+window.addEventListener('scroll', updateActive, {passive:true});
+updateActive();
+
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    });
+  }, {rootMargin:'-10% 0px -55% 0px'});
+  sections.forEach(function(s){ io.observe(s); });
+}
+
+function temaAtual(){ return document.documentElement.getAttribute('data-theme') || 'dark'; }
+var themeBtn = document.getElementById('theme-toggle-btn');
+themeBtn.textContent = temaAtual()==='light' ? '🌙' : '☀️';
+themeBtn.addEventListener('click', function(){
+  var novo = temaAtual()==='light' ? 'dark' : 'light';
+  try{ localStorage.setItem('theme', novo); }catch(e){}
+  document.documentElement.setAttribute('data-theme', novo);
+  themeBtn.textContent = novo==='light' ? '🌙' : '☀️';
+});
+
+function openLightbox(img){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-caption');
+  lbImg.src = img.src;
+  lbImg.alt = img.alt;
+  lbCap.textContent = img.getAttribute('data-caption') || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+window.openLightbox = openLightbox;
+window.closeLightbox = closeLightbox;
+document.getElementById('lightbox').addEventListener('click', function(e){
+  if(e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeLightbox();
+});
+
+window._readPos = null;
+window.navRef = function(el){
+  window._readPos = window.scrollY;
+  document.getElementById('back-btn').style.display = 'block';
+};
+window.backToRead = function(){
+  if(window._readPos !== null){
+    window.scrollTo({top: window._readPos, behavior:'smooth'});
+  }
+  document.getElementById('back-btn').style.display = 'none';
+};
+</script>
+</body>
+</html>
