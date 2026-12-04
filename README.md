@@ -1,5 +1,7 @@
 # estudo-conceitos — Base de Estudos
 
+> **Arquivado em 04/12/2026.** Substituído pelo [NexusMed](https://github.com/viniciuskato/NexusMed), que reúne material e questões num só ciclo. Este repositório fica só para consulta; o site continua no ar enquanto o GitHub Pages estiver ligado.
+
 Material de estudo próprio: compêndios de área, mecanismos, casos clínicos de tutorial e material de provas. Abrange principalmente medicina, além de física, filosofia, IA e investimentos. Publicado pelo GitHub Pages como um site instalável (PWA), com `index.html` como índice geral.
 
 **Site:** https://viniciuskato.github.io/estudo-conceitos/
